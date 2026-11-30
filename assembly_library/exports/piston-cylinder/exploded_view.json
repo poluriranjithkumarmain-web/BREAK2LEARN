@@ -1,0 +1,241 @@
+{
+  "id": "piston-cylinder",
+  "configuration": "exploded",
+  "units": "mm",
+  "placements": [
+    {
+      "id": "barrel",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "rear-cover",
+      "position": [
+        -317.5,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "front-cover",
+      "position": [
+        317.5,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "piston",
+      "position": [
+        -210.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "piston-rod",
+      "position": [
+        290.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "piston-seal",
+      "position": [
+        -310.0,
+        0.0,
+        24.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "rod-seal",
+      "position": [
+        353.5,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "gland",
+      "position": [
+        397.5,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "o-ring-front",
+      "position": [
+        365.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "o-ring-rear",
+      "position": [
+        -365.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tie-rod-1",
+      "position": [
+        0.0,
+        -144.0,
+        -144.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tie-nut-1",
+      "position": [
+        271.5,
+        -144.0,
+        -144.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tie-rod-2",
+      "position": [
+        0.0,
+        -144.0,
+        144.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tie-nut-2",
+      "position": [
+        271.5,
+        -144.0,
+        144.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tie-rod-3",
+      "position": [
+        0.0,
+        144.0,
+        -144.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tie-nut-3",
+      "position": [
+        271.5,
+        144.0,
+        -144.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tie-rod-4",
+      "position": [
+        0.0,
+        144.0,
+        144.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "tie-nut-4",
+      "position": [
+        271.5,
+        144.0,
+        144.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

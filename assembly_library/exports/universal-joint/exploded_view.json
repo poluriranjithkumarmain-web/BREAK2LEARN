@@ -1,0 +1,280 @@
+{
+  "id": "universal-joint",
+  "configuration": "exploded",
+  "units": "mm",
+  "placements": [
+    {
+      "id": "input-shaft",
+      "position": [
+        -197.5,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "driving-yoke",
+      "position": [
+        -111.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "cross-spider",
+      "position": [
+        0.0,
+        0.0,
+        80.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bearing-cap-1",
+      "position": [
+        -87.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "needle-bearing-1",
+      "position": [
+        -42.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "retaining-clip-1",
+      "position": [
+        -124.5,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bearing-cap-2",
+      "position": [
+        87.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "needle-bearing-2",
+      "position": [
+        42.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "retaining-clip-2",
+      "position": [
+        124.5,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bearing-cap-3",
+      "position": [
+        0.0,
+        -87.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        1.57079632679
+      ]
+    },
+    {
+      "id": "needle-bearing-3",
+      "position": [
+        0.0,
+        -42.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        1.57079632679
+      ]
+    },
+    {
+      "id": "retaining-clip-3",
+      "position": [
+        0.0,
+        -124.5,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        1.57079632679
+      ]
+    },
+    {
+      "id": "bearing-cap-4",
+      "position": [
+        0.0,
+        87.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        1.57079632679
+      ]
+    },
+    {
+      "id": "needle-bearing-4",
+      "position": [
+        0.0,
+        42.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        1.57079632679
+      ]
+    },
+    {
+      "id": "retaining-clip-4",
+      "position": [
+        0.0,
+        124.5,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        1.57079632679
+      ]
+    },
+    {
+      "id": "driven-yoke",
+      "position": [
+        111.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0.3490658504
+      ]
+    },
+    {
+      "id": "output-shaft",
+      "position": [
+        235.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0.3490658504
+      ]
+    },
+    {
+      "id": "flange-bolt-1",
+      "position": [
+        -194.5,
+        67.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "flange-bolt-2",
+      "position": [
+        -194.5,
+        -67.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "flange-bolt-3",
+      "position": [
+        207.0,
+        67.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "flange-bolt-4",
+      "position": [
+        207.0,
+        -67.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

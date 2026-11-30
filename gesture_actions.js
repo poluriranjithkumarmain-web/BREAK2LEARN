@@ -1,0 +1,33 @@
+export function createGestureActions(api = {}) {
+  return {
+    PINCH: position => api.selectAt?.(position),
+    PINCH_MOVE: movement => api.moveByHand?.(movement),
+    PINCH_END: () => api.releaseComponent?.(),
+    'OPEN PALM': () => api.releaseComponent?.(),
+    FIST_ROTATE: movement => api.rotateAssemblyByHand?.(movement),
+    TWO_FINGER_PAN: movement => api.panCameraByHand?.(movement),
+    'FREE 360 ORBIT START': () => api.setFreeOrbitActive?.(true),
+    'FREE 360 ORBIT END': () => api.setFreeOrbitActive?.(false),
+    FREE_360_ORBIT: movement => api.orbitCameraByHand?.(movement),
+    TWO_HAND_DISTANCE_ZOOM: movement => api.zoomCameraByGesture?.(movement),
+    'THUMBS UP': () => api.confirmPlacement?.(),
+    'TWO OPEN PALMS': () => api.resetCameraView?.(),
+    POINTING: position => api.inspectAt?.(position),
+    'HAND SWIPE LEFT': () => api.swipeCamera?.(-1),
+    'HAND SWIPE RIGHT': () => api.swipeCamera?.(1),
+    CIRCULAR_MECHANICAL_INPUT: movement => api.rotateMechanicalInput?.(movement),
+    FINGER_SLIDE: movement => api.moveSupportedSlider?.(movement),
+    'PALM HOLD START': () => api.startMechanismRun?.(),
+    'PALM HOLD END': () => api.stopMechanismRun?.(),
+    'THREE-FINGER HOLD': () => api.activateLearnMode?.(),
+    'THUMB-LITTLE-FINGER': () => api.requestHint?.(),
+    'DOUBLE PINCH': () => api.confirmPlacement?.(),
+    'HOLD POINTING': position => api.inspectDetailedAt?.(position),
+    'MOVE UP': () => api.moveSupportedSlider?.({direction:'FINGER UP'}),
+    'MOVE DOWN': () => api.moveSupportedSlider?.({direction:'FINGER DOWN'}),
+    'ROTATE LEFT': () => api.rotateMechanicalInput?.({direction:'COUNTERCLOCKWISE'}),
+    'ROTATE RIGHT': () => api.rotateMechanicalInput?.({direction:'CLOCKWISE'}),
+    'ZOOM IN': () => api.zoomScene?.(1),
+    'ZOOM OUT': () => api.zoomScene?.(-1)
+  };
+}

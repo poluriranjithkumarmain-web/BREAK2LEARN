@@ -1,0 +1,210 @@
+{
+  "assemblyId": "screw-jack-assembly",
+  "units": "mm",
+  "configuration": "exploded",
+  "sequence": [
+    {
+      "step": 1,
+      "componentIds": [
+        "base-body"
+      ],
+      "action": "Keep the base and body fixed."
+    },
+    {
+      "step": 2,
+      "componentIds": [
+        "fixed-nut",
+        "nut-screw-1",
+        "nut-screw-2",
+        "nut-screw-3",
+        "nut-screw-4",
+        "power-screw"
+      ],
+      "action": "Lift the fixed nut and retainers, then withdraw the power screw."
+    },
+    {
+      "step": 3,
+      "componentIds": [
+        "lower-race",
+        "ball-cage",
+        "bearing-ball-set",
+        "upper-race",
+        "load-pad"
+      ],
+      "action": "Separate the thrust races, cage, grouped balls, and load pad along the screw axis."
+    },
+    {
+      "step": 4,
+      "componentIds": [
+        "handle-rod",
+        "handle-grip-left",
+        "handle-grip-right"
+      ],
+      "action": "Separate the handle rod and both grips."
+    },
+    {
+      "step": 5,
+      "componentIds": [
+        "base-bolt-1",
+        "base-bolt-2",
+        "base-bolt-3",
+        "base-bolt-4"
+      ],
+      "action": "Move the four base mounting bolts outward from their holes."
+    }
+  ],
+  "placements": [
+    {
+      "id": "base-body",
+      "positionMm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "fixed-nut",
+      "positionMm": [
+        0.0,
+        0.0,
+        130.0
+      ]
+    },
+    {
+      "id": "power-screw",
+      "positionMm": [
+        0.0,
+        0.0,
+        250.0
+      ]
+    },
+    {
+      "id": "load-pad",
+      "positionMm": [
+        0.0,
+        0.0,
+        550.0
+      ]
+    },
+    {
+      "id": "lower-race",
+      "positionMm": [
+        0.0,
+        0.0,
+        450.0
+      ]
+    },
+    {
+      "id": "ball-cage",
+      "positionMm": [
+        0.0,
+        0.0,
+        475.0
+      ]
+    },
+    {
+      "id": "upper-race",
+      "positionMm": [
+        0.0,
+        0.0,
+        503.0
+      ]
+    },
+    {
+      "id": "bearing-ball-set",
+      "positionMm": [
+        0.0,
+        0.0,
+        489.0
+      ]
+    },
+    {
+      "id": "handle-rod",
+      "positionMm": [
+        0.0,
+        0.0,
+        600.0
+      ]
+    },
+    {
+      "id": "handle-grip-left",
+      "positionMm": [
+        -102.5,
+        0.0,
+        640.0
+      ]
+    },
+    {
+      "id": "handle-grip-right",
+      "positionMm": [
+        102.5,
+        0.0,
+        640.0
+      ]
+    },
+    {
+      "id": "nut-screw-1",
+      "positionMm": [
+        25.667976,
+        25.667976,
+        220.0
+      ]
+    },
+    {
+      "id": "nut-screw-2",
+      "positionMm": [
+        -25.667976,
+        25.667976,
+        220.0
+      ]
+    },
+    {
+      "id": "nut-screw-3",
+      "positionMm": [
+        -25.667976,
+        -25.667976,
+        220.0
+      ]
+    },
+    {
+      "id": "nut-screw-4",
+      "positionMm": [
+        25.667976,
+        -25.667976,
+        220.0
+      ]
+    },
+    {
+      "id": "base-bolt-1",
+      "positionMm": [
+        -74.25,
+        -60.75,
+        30.0
+      ]
+    },
+    {
+      "id": "base-bolt-2",
+      "positionMm": [
+        -74.25,
+        60.75,
+        30.0
+      ]
+    },
+    {
+      "id": "base-bolt-3",
+      "positionMm": [
+        74.25,
+        -60.75,
+        30.0
+      ]
+    },
+    {
+      "id": "base-bolt-4",
+      "positionMm": [
+        74.25,
+        60.75,
+        30.0
+      ]
+    }
+  ]
+}

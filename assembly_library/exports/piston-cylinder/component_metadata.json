@@ -1,0 +1,715 @@
+{
+  "id": "piston-cylinder",
+  "title": "Double-Acting Piston-Cylinder",
+  "units": "mm",
+  "definitions": [
+    {
+      "id": "barrel",
+      "name": "Cylinder Barrel",
+      "category": "Cylinder body",
+      "material": "Honed steel tube",
+      "color": 8753563,
+      "description": "Hollow honed barrel, 63 mm OD x 53 mm bore x 250 mm effective length.",
+      "geometry": [
+        {
+          "type": "ring",
+          "innerRadius": 26.5,
+          "outerRadius": 31.5,
+          "length": 250,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "piston",
+      "name": "Piston",
+      "category": "Piston set",
+      "material": "Steel",
+      "color": 11450561,
+      "description": "52 mm piston diameter x 40 mm long. The 1 mm diametral bore clearance is educational.",
+      "geometry": [
+        {
+          "type": "cylinder",
+          "radius": 26,
+          "length": 40,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "piston-rod",
+      "name": "Piston Rod",
+      "category": "Piston set",
+      "material": "Chrome plated steel",
+      "color": 12897491,
+      "description": "17 mm rod with a 300 mm piston-datum-to-eye length selected to preserve gland engagement through the full stroke.",
+      "geometry": [
+        {
+          "type": "cylinder",
+          "radius": 8.5,
+          "length": 300,
+          "axis": "x",
+          "position": [
+            150,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "ring",
+          "innerRadius": 6,
+          "outerRadius": 13,
+          "length": 10,
+          "axis": "x",
+          "position": [
+            300,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "front-cover",
+      "name": "Front End Cover",
+      "category": "Cylinder body",
+      "material": "Steel",
+      "color": 1535150,
+      "description": "80 x 80 x 25 mm gland-end cover with four tie-rod holes and a 24 mm rod opening.",
+      "geometry": [
+        {
+          "type": "plate",
+          "width": 80,
+          "height": 80,
+          "length": 25,
+          "holes": [
+            [
+              -30,
+              -30,
+              5.5
+            ],
+            [
+              -30,
+              30,
+              5.5
+            ],
+            [
+              30,
+              -30,
+              5.5
+            ],
+            [
+              30,
+              30,
+              5.5
+            ],
+            [
+              0,
+              0,
+              12
+            ]
+          ],
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rear-cover",
+      "name": "Rear End Cover",
+      "category": "Cylinder body",
+      "material": "Steel",
+      "color": 1535150,
+      "description": "80 x 80 x 25 mm closed rear cover with four tie-rod holes.",
+      "geometry": [
+        {
+          "type": "plate",
+          "width": 80,
+          "height": 80,
+          "length": 25,
+          "holes": [
+            [
+              -30,
+              -30,
+              5.5
+            ],
+            [
+              -30,
+              30,
+              5.5
+            ],
+            [
+              30,
+              -30,
+              5.5
+            ],
+            [
+              30,
+              30,
+              5.5
+            ]
+          ],
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "piston-seal",
+      "name": "Piston Seal",
+      "category": "Seals and gland",
+      "material": "Polyurethane",
+      "color": 15052087,
+      "description": "Wear/seal ring around the 52 mm piston.",
+      "geometry": [
+        {
+          "type": "ring",
+          "innerRadius": 25.7,
+          "outerRadius": 27.1,
+          "length": 5,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rod-seal",
+      "name": "Rod Seal",
+      "category": "Seals and gland",
+      "material": "Polyurethane",
+      "color": 15052087,
+      "description": "17 mm rod seal seated at the gland end.",
+      "geometry": [
+        {
+          "type": "ring",
+          "innerRadius": 8.55,
+          "outerRadius": 12,
+          "length": 6,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gland",
+      "name": "Gland",
+      "category": "Seals and gland",
+      "material": "Steel",
+      "color": 11450561,
+      "description": "Removable rod guide with 17 mm clearance bore.",
+      "geometry": [
+        {
+          "type": "ring",
+          "innerRadius": 9,
+          "outerRadius": 22,
+          "length": 14,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oring",
+      "name": "O-Ring",
+      "category": "Seals and gland",
+      "material": "Nitrile rubber",
+      "color": 2106923,
+      "description": "Static barrel-to-cover sealing ring; section shown as an annular ring.",
+      "geometry": [
+        {
+          "type": "ring",
+          "innerRadius": 29.5,
+          "outerRadius": 32,
+          "length": 3,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tie-rod",
+      "name": "Tie Rod M10",
+      "category": "Fasteners",
+      "material": "Steel",
+      "color": 10200751,
+      "description": "M10 tie rod, 300 mm long, simplified threaded end.",
+      "geometry": [
+        {
+          "type": "cylinder",
+          "radius": 5,
+          "length": 300,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "thread",
+          "radius": 5,
+          "length": 35,
+          "pitch": 1.5,
+          "ridgeRadius": 0.28,
+          "axis": "x",
+          "position": [
+            132,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nut-m10",
+      "name": "Nut M10",
+      "category": "Fasteners",
+      "material": "Zinc plated steel",
+      "color": 14015714,
+      "description": "M10 hex nut, across flats 17 mm.",
+      "geometry": [
+        {
+          "type": "hex",
+          "acrossFlats": 17,
+          "length": 8,
+          "axis": "x",
+          "boreRadius": 5.1,
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "barrel",
+      "definitionId": "barrel",
+      "name": "Cylinder Barrel",
+      "parentId": "cylinder-body",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "rear-cover",
+      "definitionId": "rear-cover",
+      "name": "Rear End Cover",
+      "parentId": "cylinder-body",
+      "position": [
+        -137.5,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        -180.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "front-cover",
+      "definitionId": "front-cover",
+      "name": "Front End Cover",
+      "parentId": "cylinder-body",
+      "position": [
+        137.5,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        180.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "piston",
+      "definitionId": "piston",
+      "name": "Piston",
+      "parentId": "piston-set",
+      "position": [
+        -100,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        -110.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "piston-rod",
+      "definitionId": "piston-rod",
+      "name": "Piston Rod",
+      "parentId": "piston-set",
+      "position": [
+        -100,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        390.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "piston-seal",
+      "definitionId": "piston-seal",
+      "name": "Piston Seal",
+      "parentId": "seals",
+      "position": [
+        -100,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        -210.0,
+        0.0,
+        24.0
+      ]
+    },
+    {
+      "id": "rod-seal",
+      "definitionId": "rod-seal",
+      "name": "Rod Seal",
+      "parentId": "seals",
+      "position": [
+        137.5,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        216.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "gland",
+      "definitionId": "gland",
+      "name": "Gland",
+      "parentId": "seals",
+      "position": [
+        137.5,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        260.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "o-ring-front",
+      "definitionId": "oring",
+      "name": "Front Cover O-Ring",
+      "parentId": "seals",
+      "position": [
+        125,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        240.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "o-ring-rear",
+      "definitionId": "oring",
+      "name": "Rear Cover O-Ring",
+      "parentId": "seals",
+      "position": [
+        -125,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        -240.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "tie-rod-1",
+      "definitionId": "tie-rod",
+      "name": "Tie Rod M10",
+      "parentId": "tie-rods",
+      "position": [
+        0,
+        -30,
+        -30
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        -114.0,
+        -114.0
+      ]
+    },
+    {
+      "id": "tie-nut-1",
+      "definitionId": "nut-m10",
+      "name": "Nut M10",
+      "parentId": "tie-rods",
+      "position": [
+        151.5,
+        -30,
+        -30
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        120.0,
+        -114.0,
+        -114.0
+      ]
+    },
+    {
+      "id": "tie-rod-2",
+      "definitionId": "tie-rod",
+      "name": "Tie Rod M10",
+      "parentId": "tie-rods",
+      "position": [
+        0,
+        -30,
+        30
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        -114.0,
+        114.0
+      ]
+    },
+    {
+      "id": "tie-nut-2",
+      "definitionId": "nut-m10",
+      "name": "Nut M10",
+      "parentId": "tie-rods",
+      "position": [
+        151.5,
+        -30,
+        30
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        120.0,
+        -114.0,
+        114.0
+      ]
+    },
+    {
+      "id": "tie-rod-3",
+      "definitionId": "tie-rod",
+      "name": "Tie Rod M10",
+      "parentId": "tie-rods",
+      "position": [
+        0,
+        30,
+        -30
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        114.0,
+        -114.0
+      ]
+    },
+    {
+      "id": "tie-nut-3",
+      "definitionId": "nut-m10",
+      "name": "Nut M10",
+      "parentId": "tie-rods",
+      "position": [
+        151.5,
+        30,
+        -30
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        120.0,
+        114.0,
+        -114.0
+      ]
+    },
+    {
+      "id": "tie-rod-4",
+      "definitionId": "tie-rod",
+      "name": "Tie Rod M10",
+      "parentId": "tie-rods",
+      "position": [
+        0,
+        30,
+        30
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        114.0,
+        114.0
+      ]
+    },
+    {
+      "id": "tie-nut-4",
+      "definitionId": "nut-m10",
+      "name": "Nut M10",
+      "parentId": "tie-rods",
+      "position": [
+        151.5,
+        30,
+        30
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        120.0,
+        114.0,
+        114.0
+      ]
+    }
+  ],
+  "overallDimensions": {
+    "x": [
+      355,
+      555
+    ],
+    "y": 80,
+    "z": 80,
+    "stroke": 200
+  },
+  "engineeringNotes": [
+    "The supplied 160 mm barrel cannot contain a 40 mm piston while allowing 200 mm stroke. The model uses a 250 mm bore length, giving 5 mm end clearance at both stroke limits.",
+    "The specified 200 mm rod is too short to remain through the gland over the full 200 mm stroke. The rod is lengthened to 300 mm from piston datum to eye centre. The measured axial envelope varies from about 355 to 555 mm.",
+    "Caps are 80 x 80 x 25 mm, bore is 53 mm, barrel OD 63 mm, piston OD 52 mm x 40 mm, rod OD 17 mm, tie rods M10 x 4, and four M10 nuts. These follow the supplied additional dimension pack where compatible.",
+    "Seal and O-ring section sizes are simplified educational representations. No hydraulic pressure, fatigue, or seal-contact validation is claimed."
+  ]
+}

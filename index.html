@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070a10">
+  <title>BREAK2LEARN V5</title>
+  <link rel="stylesheet" href="style.css?v=20261118-five-assembly-readable-v2">
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three-0.180.0/build/three.module.js","three/addons/":"./vendor/three-0.180.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-logo" aria-hidden="true">B</div>
+        <div><b>BREAK2LEARN</b><small>Learn by taking things apart.</small></div>
+      </div>
+      <div class="top-actions">
+        <button id="uploadTopBtn" class="upload-top" type="button">Upload Model</button>
+        <button id="cameraBtn" class="camera-btn" type="button" aria-pressed="false">
+          <span id="cameraDot" class="dot off" aria-hidden="true"></span><span id="cameraStatus">Enable Camera</span>
+        </button>
+        <button id="themeBtn" class="theme-btn" type="button" aria-label="Toggle color theme">Light mode</button>
+        <div class="status-chip gesture-chip"><small>GESTURE</small><b id="topGesture">CAMERA OFF</b></div>
+        <div class="status-chip mode-chip"><small>MODE</small><b id="modeReadout">EXPLORE</b></div>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <section class="workspace-heading" aria-labelledby="workspaceTitle">
+        <div>
+          <div class="eyebrow">INTERACTIVE MECHANICAL LEARNING</div>
+          <h1 id="workspaceTitle">Explore Lab</h1>
+          <p id="workspaceMessage">Understand an assembly by interacting with its parts.</p>
+        </div>
+      </section>
+
+      <nav id="sectionNav" class="section-nav" aria-label="Dashboard sections">
+        <button class="nav-item active" type="button" data-mode="Explore" aria-current="page"><b>EXPLORE</b><small>3D LAB</small></button>
+        <button id="learnGesturesNav" class="nav-item learn-nav-item" type="button" data-mode="Gestures" aria-controls="gestureStudio" title="Practice hand gestures with live feedback"><b>LEARN GESTURES</b><small>CAMERA PRACTICE</small></button>
+        <button class="nav-item" type="button" data-mode="Import"><b>IMPORT</b><small>MODEL INPUT</small></button>
+        <button class="nav-item" type="button" data-mode="NX / CAD"><b>NX / CAD</b><small>ENGINEERING FILE</small></button>
+        <button class="nav-item" type="button" data-mode="Image"><b>IMAGE</b><small>RECOGNITION</small></button>
+        <button class="nav-item" type="button" data-mode="3 Views"><b>3 VIEWS</b><small>RECONSTRUCTION</small></button>
+        <button class="nav-item" type="button" data-mode="Gestures"><b>GESTURES</b><small>TRAINING</small></button>
+        <button class="nav-item" type="button" data-mode="Settings"><b>SETTINGS</b><small>PREFERENCES</small></button>
+      </nav>
+
+      <section id="gestureLearning" class="gesture-learning practical-learning" aria-labelledby="gestureLearningTitle" hidden>
+        <header class="learning-intro">
+          <div>
+            <div class="eyebrow">LEARN BY DOING</div>
+            <h2 id="gestureLearningTitle">Mechanical Practice</h2>
+            <p>Pinch the active part, follow its guided path, and release it at the target.</p>
+          </div>
+        </header>
+        <div class="learning-practical-layout">
+          <section class="learning-step-card" aria-label="Current practice step">
+            <div class="learning-step-progress">
+              <small id="learningStepCount">READY</small>
+              <span id="learningProgressReadout">Start Practice to track progress</span>
+            </div>
+            <progress id="learningProgressBar" max="1" value="0" aria-label="Practice progress"></progress>
+            <div class="learning-current-component">
+              <small>CURRENT COMPONENT</small>
+              <b id="learningCurrentComponent">No component selected</b>
+            </div>
+            <p id="learningMovementInstruction">Load an assembly and start Practice to begin.</p>
+            <div class="gesture-movement-indicator" id="learningGestureMovementIndicator" data-state="idle" aria-live="polite">
+              <span class="gesture-movement-icon" aria-hidden="true">&#9678;</span>
+              <div class="gesture-movement-copy"><small>GESTURE</small><b id="learningDetectedGesture">NONE</b><span id="learningGestureAction">Enable hand tracking to interact</span></div>
+              <span id="learningDragStatus" class="gesture-movement-state">READY</span>
+            </div>
+            <section id="practiceCard" class="practice-card learning-live-practice" aria-labelledby="practiceTitle" hidden>
+              <div class="practice-heading"><div><div class="eyebrow">LIVE PRACTICE</div><h3 id="practiceTitle">Gesture practice</h3></div><button type="button" data-learning-action="exit">Exit</button></div>
+              <p id="practiceFeedback" class="practice-feedback" role="status" aria-live="polite">Show the hand pose to begin.</p>
+              <div class="practice-actions"><button type="button" data-learning-action="retry">Retry</button><button type="button" data-learning-action="exit">Exit</button></div>
+            </section>
+            <div class="sr-only" hidden>
+              <span id="practiceExpected">—</span><span id="practiceActual">Waiting</span>
+              <span id="practiceConfidence">—</span><span id="practiceDelay">—</span><span id="practiceNonTarget">0</span>
+              <span id="verifiedGestureCount">0</span><span id="pendingGestureCount">0</span><span id="verifiedGestureLabel">gestures available</span><i id="verifiedGestureDot"></i>
+              <div id="challengeProgressText">0 / 5 complete</div><b id="challengeScore">Score 0</b>
+              <div id="challengeProgressBar"></div><div id="challengePrompt">Ready</div>
+              <button id="startGestureTest" type="button" disabled>Start challenge</button>
+            </div>
+          </section>
+          <aside class="learning-camera-card" aria-label="Live hand preview">
+            <div class="eyebrow">HAND TRACKING</div>
+            <div id="practicePreviewMount" class="practice-preview-mount" aria-label="Live camera and hand landmark preview"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="sectionPanel" class="section-panel" aria-live="polite" hidden>
+        <div><h2 id="sectionPanelTitle"></h2><p id="sectionPanelMessage"></p></div>
+        <button id="sectionActionButton" type="button" hidden></button>
+      </section>
+
+      <section id="gestureStudio" class="gesture-studio" aria-labelledby="gestureStudioTitle" hidden>
+        <header class="gesture-studio-header">
+          <div><div class="eyebrow">PRACTICE BY DOING</div><h2 id="gestureStudioTitle">Learn Gestures</h2><p>Practice a gesture, watch your hand move, and see the live response. No model is needed.</p></div>
+          <div class="gesture-studio-header-status"><span>CAMERA <b id="studioCamera">OFF</b></span><span>TRACKING <b id="studioTracking">OFF</b></span></div>
+        </header>
+        <div class="gesture-studio-layout">
+          <section class="gesture-studio-live" aria-label="Live gesture feedback">
+            <h3>Camera preview</h3>
+            <div id="gestureStudioPreviewMount" class="gesture-studio-preview-mount" aria-label="Webcam and 21 point hand skeleton"></div>
+            <div class="gesture-studio-stats">
+              <div><small>DETECTED GESTURE</small><b id="studioGesture">NONE</b></div><div><small>PRACTICE STATUS</small><b id="studioActivation">IDLE</b></div>
+              <div hidden><b id="studioHandCount">0</b><b id="studioLandmarkCount">0</b><b id="studioHandedness">—</b><b id="studioConfidence">—</b></div>
+            </div>
+            <div class="studio-orbit-status"><span><small>FREE 360° ORBIT</small><b id="studioFreeOrbit">IDLE</b></span><small>Camera only · release the L pose to stop</small></div>
+            <section id="studioPracticeCard" class="studio-practice-card" aria-live="polite" hidden>
+              <div><small id="studioPracticeTitle">GESTURE PRACTICE</small><b id="studioPracticeTarget">Choose a gesture</b></div>
+              <p id="studioPracticeFeedback">Choose a gesture to begin.</p>
+              <div class="studio-practice-actions"><button type="button" data-gesture-session-action="retry">Retry</button><button type="button" data-gesture-session-action="exit">End practice</button></div>
+            </section>
+            <p id="studioRecognitionFeedback" class="studio-feedback" role="status" aria-live="polite">Start the camera and hand tracking to see live landmarks.</p>
+            <div class="studio-history-wrap"><h3>Recent live activations</h3><ol id="gestureHistory" class="gesture-history"><li class="studio-history-empty">No gesture activations recorded in this session.</li></ol></div>
+          </section>
+          <section class="gesture-studio-calibration" aria-label="Gesture calibration">
+            <div class="studio-subheading"><div><h3>Gesture settings</h3><p>Changes save in this browser.</p></div><button id="resetGestureSettings" type="button">Reset defaults</button></div>
+            <p class="settings-explanation">Recognition sensitivity shapes pose confidence; the confidence threshold sets the pass line. Activation delay adds a hold requirement. Landmark smoothing filters the hand track, while drag smoothing affects component motion after selection. Pinch distances are normalized by palm width.</p>
+            <div id="studioCalibrationControls" class="studio-calibration-controls"></div>
+            <h3 class="gesture-catalog-title">Choose a gesture to practice</h3>
+            <p class="gesture-catalog-note">Practice with your live camera.</p>
+            <div id="gestureCatalog" class="gesture-catalog" aria-label="Gesture definitions and enable controls"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="assembly-toolbar" aria-label="Assembly controls">
+        <div class="assembly-info">
+          <div class="assembly-select-wrap">
+            <label for="assemblySelect">ASSEMBLY</label>
+            <select id="assemblySelect" aria-label="Assembly library and current model">
+              <option id="assemblyOption" value="current">No model loaded</option>
+              <optgroup label="Assembly Library">
+                <option value="screw-jack">Screw Jack</option>
+                <option value="piston-cylinder">Double-Acting Piston-Cylinder</option>
+                <option value="universal-joint">Universal Joint</option>
+                <option value="flange-coupling">Flange Coupling</option>
+                <option value="centrifugal-pump">Centrifugal Pump</option>
+              </optgroup>
+            </select>
+            <button id="replaceModelBtn" type="button" hidden>Replace Model</button>
+            <button id="addNxDependenciesTopBtn" class="dependency-picker dependency-picker-top" type="button" hidden>Add NX references</button>
+            <small id="nxDependencyToolbarStatus" class="dependency-toolbar-status" aria-live="polite" hidden></small>
+          </div>
+          <span id="modelName" class="sr-only">No model loaded</span>
+          <div class="assembly-status"><small>MODEL</small><b id="modelStatus">NO MODEL</b></div>
+          <div id="modelDetails" class="assembly-details">No uploaded model</div>
+          <span id="metricFormat" class="sr-only">&mdash;</span>
+        </div>
+        <div class="toolbar-actions">
+          <button id="resetBtn" type="button" disabled>Reset</button>
+          <button id="explodeBtn" type="button" disabled>Explode</button>
+          <button id="sectionBtn" type="button" disabled>Section View</button>
+          <button id="assembleBtn" type="button" disabled>Reassemble</button>
+        </div>
+        <div id="screwJackControls" class="screw-jack-controls" hidden aria-label="Screw jack operation controls">
+          <div class="screw-jack-control-heading"><b>SCREW OPERATION</b><small id="screwTurnReadout">0.00 turns · 4 mm/rev</small></div>
+          <div class="screw-jack-control-row">
+            <button id="retractScrewBtn" type="button" disabled>Retract 1 turn</button>
+            <label for="screwTravelSlider">Travel <b id="screwTravelReadout">0 / 40 mm</b></label>
+            <input id="screwTravelSlider" type="range" min="0" max="40" step="1" value="0" disabled aria-label="Screw travel from 0 to 40 millimetres">
+            <button id="advanceScrewBtn" type="button" disabled>Advance 1 turn</button>
+          </div>
+        </div>
+        <div id="mechanismControls" class="mechanism-controls" hidden aria-label="Mechanical movement controls">
+          <div class="mechanism-heading"><b id="mechanismTitle">MECHANISM</b><small id="mechanismReadout">0 deg</small></div>
+          <div class="mechanism-row">
+            <button id="motionBackBtn" type="button" aria-label="Move mechanism backward">− Step</button>
+            <input id="motionSlider" type="range" min="0" max="360" step="5" value="0" aria-label="Mechanical movement position">
+            <button id="motionForwardBtn" type="button" aria-label="Move mechanism forward">+ Step</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="workbench">
+        <div class="viewer-column">
+          <div id="viewport" class="viewport" aria-label="3D model viewer">
+            <div class="viewport-grid" aria-hidden="true"></div>
+            <div class="empty-state" id="emptyState">
+              <div class="empty-state-heading">
+                <div class="upload-icon" aria-hidden="true">&#9634;</div>
+                <div><h2>Choose an assembly to explore</h2><p>Start with a built-in workbench or open a model you already have.</p></div>
+              </div>
+              <div class="assembly-choice-grid" aria-label="Built-in assemblies">
+                <button id="buildScrewJackBtn" class="assembly-choice-card" type="button" aria-label="Build Screw Jack Assembly"><span class="assembly-choice-icon" aria-hidden="true">SJ</span><strong>Screw Jack</strong><small>Threaded lifting mechanism</small></button>
+                <button class="assembly-choice-card" type="button" data-assembly-id="piston-cylinder"><span class="assembly-choice-icon" aria-hidden="true">PC</span><strong>Piston-Cylinder</strong><small>Double-acting actuator</small></button>
+                <button class="assembly-choice-card" type="button" data-assembly-id="universal-joint"><span class="assembly-choice-icon" aria-hidden="true">UJ</span><strong>Universal Joint</strong><small>Angular power transfer</small></button>
+                <button class="assembly-choice-card" type="button" data-assembly-id="flange-coupling"><span class="assembly-choice-icon" aria-hidden="true">FC</span><strong>Flange Coupling</strong><small>Rigid shaft connection</small></button>
+                <button class="assembly-choice-card" type="button" data-assembly-id="centrifugal-pump"><span class="assembly-choice-icon" aria-hidden="true">CP</span><strong>Centrifugal Pump</strong><small>Impeller and flow path</small></button>
+              </div>
+              <div class="empty-state-actions">
+                <button id="chooseModelBtn" class="primary" type="button">Open a model</button>
+                <button id="addNxDependenciesBtn" type="button" class="dependency-picker">Add NX references</button>
+              </div>
+              <small id="nxDependencyStatus" class="dependency-status" aria-live="polite">You can also choose an assembly from the selector above.</small>
+            </div>
+            <div class="viewport-hint" id="viewportHint" hidden>Drag to orbit &bull; Scroll to zoom &bull; Select a component or tree item</div>
+            <section id="cursorTestPanel" class="cursor-test-panel" aria-label="Cursor diagnostic controls" hidden>
+              <header><b>CURSOR TEST</b><button id="disableCursorTest" type="button" aria-label="Disable cursor diagnostics">Close</button></header>
+              <div class="cursor-test-modes" role="group" aria-label="Cursor diagnostic mode">
+                <button type="button" data-cursor-test-mode="mouse" aria-pressed="false">A · Mouse</button>
+                <button type="button" data-cursor-test-mode="raw" aria-pressed="false">B · Raw hand</button>
+                <button type="button" data-cursor-test-mode="normal" aria-pressed="false">C · Normal</button>
+              </div>
+              <p id="cursorTestStatus" role="status" aria-live="polite">Mouse test: move over the 3D viewer.</p>
+              <div id="cursorTestRangeControls" class="cursor-test-range-controls" hidden>
+                <label for="cursorTestRange">Hand movement area <b id="cursorTestRangeValue">70%</b></label>
+                <input id="cursorTestRange" type="range" min="40" max="100" step="5" value="70">
+                <label for="cursorTestSensitivity">Hand sensitivity <b id="cursorTestSensitivityValue">100%</b></label>
+                <input id="cursorTestSensitivity" type="range" min="75" max="150" step="5" value="100">
+                <small>The centered webcam area shown here maps to the full viewer. X stays mirrored.</small>
+                <details class="cursor-benchmark">
+                  <summary>Webcam inference benchmark</summary>
+                  <small>Keep one hand visible. Compares five input sizes on CPU and GPU. Each run warms up 5 frames and measures 20. Camera preview resolution stays unchanged.</small>
+                  <div class="cursor-benchmark-options">
+                    <label for="cursorBenchmarkResolution">Input size</label>
+                    <select id="cursorBenchmarkResolution"><option value="640x480">640 × 480 baseline</option><option value="512x384">512 × 384</option><option value="448x336">448 × 336</option><option value="320x240">320 × 240</option><option value="256x192">256 × 192</option></select>
+                    <label for="cursorBenchmarkDelegate">Delegate</label>
+                    <select id="cursorBenchmarkDelegate"><option value="CPU">CPU</option><option value="GPU">GPU</option></select>
+                  </div>
+                  <small id="cursorBenchmarkActiveProfile">Active profile: 640 × 480 baseline · CPU</small>
+                  <div class="cursor-benchmark-actions">
+                    <button id="cursorBenchmarkSelected" type="button">Benchmark selected</button>
+                    <button id="cursorBenchmarkAll" type="button">Compare all</button>
+                    <button id="cursorBenchmarkReset" type="button">Reset baseline</button>
+                  </div>
+                  <p id="cursorBenchmarkStatus" role="status" aria-live="polite">Run in Mode B with a live camera. Simulated landmarks do not enter this benchmark.</p>
+                  <pre id="cursorBenchmarkResults" aria-live="polite">No webcam benchmark results yet.</pre>
+                </details>
+              </div>
+              <dl class="cursor-test-metrics" aria-live="polite">
+                <div><dt>Camera frame delivery</dt><dd id="cursorTestCameraRate">—</dd></div>
+                <div><dt>MediaPipe results</dt><dd id="cursorTestInferenceRate">—</dd></div>
+                <div><dt>Inference time</dt><dd id="cursorTestInferenceTime">—</dd></div>
+                <div><dt>Worker → main</dt><dd id="cursorTestWorkerDelay">—</dd></div>
+                <div><dt>Result age at cursor write</dt><dd id="cursorTestResultAge">—</dd></div>
+                <div><dt>Cursor updates / interval</dt><dd id="cursorTestCursorRate">—</dd></div>
+                <div><dt>Raycasting</dt><dd id="cursorTestRaycast">—</dd></div>
+                <div><dt>Main-thread long tasks</dt><dd id="cursorTestLongTasks">—</dd></div>
+              </dl>
+              <small class="cursor-test-limit">These are browser measurements. They do not measure physical hand-to-screen latency or GPU scan-out. Simulated landmarks are labeled separately.</small>
+            </section>
+            <div id="handRing" class="hand-ring" aria-hidden="true" data-hit="false"><span></span><small id="viewportHandCoordinates"></small></div>
+            <div id="viewportError" class="viewport-error" role="alert" hidden></div>
+          </div>
+          <span id="viewerAction" class="sr-only">Upload a model to begin</span>
+          <input id="modelFile" type="file" accept=".glb,.gltf,.obj,.stl,.step,.stp,.prt" hidden>
+          <input id="nxDependencyFolder" type="file" webkitdirectory directory multiple hidden>
+        </div>
+
+        <aside class="inspector" aria-label="Hand and component information">
+          <section class="hand-panel">
+            <div class="panel-heading"><span>HAND LINKS &amp; JOINTS</span><b id="handPanelStatus" role="status" aria-live="polite">CAMERA OFF</b></div>
+            <div id="handPreviewSlot">
+              <div id="handPreviewHome">
+                <div class="hand-preview">
+                  <video id="cameraVideo" autoplay playsinline muted aria-label="Live webcam preview"></video>
+                  <canvas id="handSkeleton" aria-label="Live hand landmark tracking preview"></canvas>
+                  <div id="handCursor" class="hand-cursor" aria-hidden="true"></div>
+                  <div id="handEmpty" class="hand-empty"><span aria-hidden="true">&#9678;</span><b>Hand tracking preview</b><small>Turn the camera on and show your hand.</small></div>
+                </div>
+                <div class="tracking-controls">
+                  <button id="trackingBtn" type="button" aria-pressed="false">Enable Hand Tracking</button>
+                  <button id="restartCameraBtn" type="button" disabled>Restart Camera</button>
+                </div>
+                <div class="hand-cursor-sensitivity">
+                  <label for="handCursorSensitivity">Cursor sensitivity</label>
+                  <select id="handCursorSensitivity" aria-label="Hand cursor sensitivity">
+                    <option value="low">Low · precise</option>
+                    <option value="normal">Normal</option>
+                    <option value="high">High</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="gesture-movement-indicator" id="gestureMovementIndicator" data-state="idle" aria-live="polite">
+              <span class="gesture-movement-icon" aria-hidden="true">&#9678;</span>
+              <div class="gesture-movement-copy"><small>GESTURE</small><b id="trackGesture">NONE</b><span id="trackAction">Show your hand to interact</span></div>
+              <span id="dragStatus" class="gesture-movement-state">READY</span>
+            </div>
+            <div class="gesture-internal-readout" aria-hidden="true">
+              <span id="cameraReadout">OFF</span><span id="handModelStatus">NOT LOADED</span><span id="trackingStatus">OFF</span>
+              <span id="handCount">0</span><span id="landmarkCount">0</span><span id="handIdentity">&mdash;</span><span id="trackState">DISABLED</span>
+            </div>
+            <div class="hand-inference-readout" aria-live="polite">
+              <b id="handInferenceActiveProfile">Active inference: 640 × 480 max · CPU</b>
+              <span id="handInferenceLiveStats">Inference: — · Cursor writes: — · Result age: —</span>
+            </div>
+            <details class="gesture-debug">
+              <summary>Technical diagnostics</summary>
+              <details class="cursor-benchmark hand-inference-benchmark">
+                <summary>Benchmark actual webcam configurations</summary>
+                <small>Optimization uses real camera frames: 640 × 480 GPU with two hands as the baseline, then 640 × 480, 512 × 384 and 448 × 336 GPU with one hand. A profile applies only with at least 75% hand and usable fingertip detection and a real cursor-update gain of at least 10% and 0.5 updates/s. Keep one hand visible and moving. One-hand mode omits two-hand gestures; restore the verified two-hand GPU baseline any time.</small>
+                <div class="cursor-benchmark-options">
+                  <label for="handTrackingHands">Hand mode</label>
+                  <select id="handTrackingHands"><option value="2">Two hands · full gestures</option><option value="1">One hand · demo mode</option></select>
+                </div>
+                <div class="cursor-benchmark-actions">
+                  <button id="handGpuTrialStart" type="button">Try 640 × 480 GPU</button>
+                  <button id="handBenchmarkAll" type="button">Optimize one-hand GPU</button>
+                  <button id="handGpuBaselineRestore" type="button">Restore 640 × 480 GPU · 2 hands</button>
+                  <button id="handBenchmarkReset" type="button">Restore 640 × 480 CPU</button>
+                </div>
+                <p id="handGpuTrialStatus" role="status" aria-live="polite">GPU trial is session-only. Keep your hand visible and moving; a failed trial restores 640 × 480 CPU.</p>
+                <p id="handBenchmarkStatus" role="status" aria-live="polite">Start the webcam and hand tracking to compare configurations. Synthetic landmarks are not used.</p>
+                <pre id="handBenchmarkResults" aria-live="polite">No real webcam benchmark results yet.</pre>
+              </details>
+              <div aria-live="polite"><b id="gestureDebug">Raycast: WAITING · Pinch: OFF · Selected: NONE · Dragging: NO · Model: —</b><b id="pinchSelectionTrace">Pinch selection trace: waiting for the next PINCH event.</b></div>
+            </details>
+          </section>
+          <section class="component-panel">
+            <div class="panel-heading"><span>ASSEMBLY TREE</span><b id="partCount">0</b></div>
+            <div id="assemblyTree" class="tree"><div class="tree-empty">No assembly loaded. Upload a model to begin.</div></div>
+          </section>
+          <section class="selected-panel">
+            <div class="eyebrow">SELECTED COMPONENT</div>
+            <h2 id="selectedName">Nothing selected</h2>
+            <p id="selectedDescription">Select a component to inspect it.</p>
+            <div id="selectedTags" class="tags"></div>
+            <div class="component-actions" aria-label="Selected component actions">
+              <button id="hideComponentBtn" type="button" disabled>Hide</button>
+              <button id="isolateComponentBtn" type="button" disabled>Isolate</button>
+              <button id="restoreComponentBtn" type="button" disabled>Restore Transform</button>
+              <button id="showAllComponentsBtn" type="button" disabled>Show All</button>
+            </div>
+          </section>
+        </aside>
+      </section>
+
+      <section id="assemblyLearning" class="assembly-learning" hidden aria-label="Assembly learn and practice modes">
+        <header class="assembly-learning-top">
+          <div class="assembly-learning-title"><b>ASSEMBLY LEARNING</b><small id="assemblyProgressReadout">0 / 0 complete</small></div>
+          <div class="assembly-learning-controls">
+            <div class="assembly-direction" role="group" aria-label="Training direction">
+              <button id="trainingAssembleBtn" type="button" aria-pressed="true">Assembly</button>
+              <button id="trainingDisassembleBtn" type="button" aria-pressed="false">Disassembly</button>
+            </div>
+            <button id="practiceModeBtn" class="primary" type="button" aria-pressed="false">Practice</button>
+            <button id="learnModeBtn" type="button" aria-pressed="true">Learn</button>
+          </div>
+        </header>
+        <div class="assembly-progress-row">
+          <progress id="assemblyProgressBar" max="1" value="0" aria-label="Assembly training progress"></progress>
+        </div>
+        <div class="assembly-learning-body">
+          <div class="assembly-step-copy">
+            <small id="assemblyStepCount">STEP 1</small>
+            <b id="assemblyStepTitle">Assembly sequence</b>
+            <small>ACTIVE PART</small>
+            <b id="assemblyCurrentComponent">No component selected</b>
+            <div id="assemblyLearnDetails" class="assembly-learn-details">
+              <p><b>Operation</b><span id="assemblyStepInstruction">Load an assembly and select Learn to begin.</span></p>
+              <p><b>Part function</b><span id="assemblyComponentFunction">Select a component to see what it does.</span></p>
+              <p><b>Why this step</b><span id="assemblyStepWhy">Follow the sequence to keep mating parts supported.</span></p>
+              <p><b>Gesture guidance</b><span>Pinch thumb and index to grab, move along the guide, then release. The live hand panel shows recognition.</span></p>
+              <button id="assemblyGestureDemosBtn" type="button">Open gesture demonstrations</button>
+            </div>
+            <div id="assemblyPracticeDetails" class="assembly-practice-details" hidden>
+              <small id="assemblyPracticeDirection">ASSEMBLY PRACTICE</small>
+              <p><b>Required action</b><span id="assemblyPracticeAction">Pinch the active part and follow its guided path.</span></p>
+            </div>
+          </div>
+          <div id="learnStepActions" class="learn-step-actions"><button id="previousAssemblyStep" type="button">Previous</button><button id="nextAssemblyStep" type="button">Next step</button></div>
+          <div id="practicePlacement" class="practice-placement" hidden aria-hidden="true">
+            <select id="practiceComponentSelect"></select>
+          </div>
+        </div>
+        <small id="assemblyLearningFeedback" role="status" aria-live="polite"></small>
+      </section>
+
+      <section class="metrics" aria-label="Workspace status">
+        <div><small>PARTS</small><strong id="metricParts">0</strong><span>in assembly</span></div>
+        <div><small>DISASSEMBLED</small><strong id="metricSeparated">0</strong><span>parts separated</span></div>
+        <div><small>LEARNING MODE</small><strong id="metricMode">Explore</strong><span>current experience</span></div>
+        <div><small>HAND INPUT</small><strong id="metricHand">OFF</strong><span>camera status</span></div>
+      </section>
+
+      <section class="my-models-card" aria-labelledby="libraryTitle">
+        <div class="library-heading">
+          <div><div class="eyebrow">LOCAL BROWSER STORAGE</div><h2 id="libraryTitle">My Models</h2><p>Uploaded files and conversion data stay in this browser on this computer.</p></div>
+          <button id="refreshLibraryBtn" type="button">Refresh library</button>
+        </div>
+        <div id="libraryStatus" class="library-status" role="status">Opening local model storage...</div>
+        <div id="modelLibrary" class="model-library"><div class="tree-empty">Loading saved models...</div></div>
+      </section>
+
+      <section class="below-grid">
+        <div class="status-card"><div class="eyebrow">SUPPORTED WORKFLOW</div><p>Upload browser-ready geometry directly, or use the local CAD bridge for STEP/STP conversion. Native NX .prt files can be uploaded and stored, but are not translated yet.</p><span id="bridgeStatus">Checking local CAD bridge...</span></div>
+        <details id="gestureSettings" class="settings-card">
+          <summary>Gesture settings and mappings</summary>
+          <p class="settings-explanation">These controls update the recognizer and live movement actions immediately. Recognition sensitivity, confidence, hold time, movement gain, and smoothing are separate controls.</p>
+          <div id="settingsControls" class="settings-controls"></div>
+          <button id="resetGestureSettingsBottom" type="button">Reset defaults</button>
+          <div class="gesture-guide"><span><b>Pinch</b> select / drag</span><span><b>Open palm</b> release</span><span><b>Fist</b> rotate selected part</span><span><b>Two fingers</b> pan camera</span><span><b>Thumbs up</b> confirm</span><span><b>Two-hand pinch</b> zoom</span><span><b>Two open palms</b> reset view</span><span><b>Pointing</b> inspect part</span><span><b>Mouse / touch</b> orbit, zoom, select</span></div>
+        </details>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="app.js?v=20261130-bearing-ball-set"></script>
+</body>
+</html>

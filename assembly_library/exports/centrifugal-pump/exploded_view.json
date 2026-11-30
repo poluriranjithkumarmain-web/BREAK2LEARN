@@ -1,0 +1,280 @@
+{
+  "id": "centrifugal-pump",
+  "configuration": "exploded",
+  "units": "mm",
+  "placements": [
+    {
+      "id": "pump-base",
+      "position": [
+        0.0,
+        0.0,
+        -32.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "volute-casing",
+      "position": [
+        -110.0,
+        0.0,
+        150.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "casing-cover",
+      "position": [
+        148.0,
+        0.0,
+        150.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "impeller",
+      "position": [
+        80.0,
+        0.0,
+        150.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pump-shaft",
+      "position": [
+        260.0,
+        0.0,
+        150.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "shaft-sleeve",
+      "position": [
+        520.0,
+        0.0,
+        150.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "mechanical-seal",
+      "position": [
+        462.0,
+        80.0,
+        150.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bearing-front",
+      "position": [
+        70.0,
+        170.0,
+        150.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bearing-rear",
+      "position": [
+        100.0,
+        -170.0,
+        150.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bearing-housing",
+      "position": [
+        350.0,
+        0.0,
+        335.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "coupling",
+      "position": [
+        561.0,
+        0.0,
+        150.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "suction-flange",
+      "position": [
+        -200.0,
+        0.0,
+        150.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "delivery-flange",
+      "position": [
+        0.0,
+        200.0,
+        240.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pump-bolt-1",
+      "position": [
+        -138.0,
+        -121.0,
+        -95.5
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ]
+    },
+    {
+      "id": "pump-bolt-2",
+      "position": [
+        -138.0,
+        121.0,
+        -95.5
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ]
+    },
+    {
+      "id": "pump-bolt-3",
+      "position": [
+        138.0,
+        -121.0,
+        -95.5
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ]
+    },
+    {
+      "id": "pump-bolt-4",
+      "position": [
+        138.0,
+        121.0,
+        -95.5
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ]
+    },
+    {
+      "id": "pump-bolt-5",
+      "position": [
+        220.0,
+        34.0,
+        150.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pump-bolt-6",
+      "position": [
+        220.0,
+        -34.0,
+        150.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pump-bolt-7",
+      "position": [
+        220.0,
+        0.0,
+        184.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pump-bolt-8",
+      "position": [
+        220.0,
+        0.0,
+        116.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

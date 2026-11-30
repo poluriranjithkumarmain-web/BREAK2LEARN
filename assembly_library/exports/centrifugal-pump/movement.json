@@ -1,0 +1,19 @@
+{
+  "type": "pump",
+  "label": "Impeller rotation",
+  "unit": "deg",
+  "axis": [
+    1,
+    0,
+    0
+  ],
+  "min": 0,
+  "max": 360,
+  "step": 5,
+  "rotatingIds": [
+    "impeller",
+    "pump-shaft",
+    "shaft-sleeve",
+    "coupling"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "linear",
+  "label": "Piston stroke",
+  "unit": "mm",
+  "axis": [
+    1,
+    0,
+    0
+  ],
+  "min": 0,
+  "max": 200,
+  "step": 5,
+  "movingIds": [
+    "piston",
+    "piston-rod",
+    "piston-seal"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "type": "rotate",
+  "label": "Coupling rotation",
+  "unit": "deg",
+  "min": 0,
+  "max": 360,
+  "step": 5,
+  "axis": [
+    1,
+    0,
+    0
+  ],
+  "rotatingIds": [
+    "driving-shaft",
+    "driven-shaft",
+    "driving-flange",
+    "driven-flange",
+    "key-driving",
+    "key-driven",
+    "bolt-1",
+    "bolt-2",
+    "bolt-3",
+    "bolt-4",
+    "nut-1",
+    "nut-2",
+    "nut-3",
+    "nut-4"
+  ],
+  "orbitingIds": [
+    "key-driving",
+    "key-driven",
+    "bolt-1",
+    "bolt-2",
+    "bolt-3",
+    "bolt-4",
+    "nut-1",
+    "nut-2",
+    "nut-3",
+    "nut-4"
+  ]
+}

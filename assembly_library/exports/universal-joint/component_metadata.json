@@ -1,0 +1,793 @@
+{
+  "id": "universal-joint",
+  "title": "Universal Joint",
+  "units": "mm",
+  "definitions": [
+    {
+      "id": "driving-yoke",
+      "name": "Driving Yoke",
+      "category": "Input side",
+      "material": "Forged steel",
+      "color": 12819261,
+      "description": "U-yoke with a bored hub and two opposed fork arms.",
+      "geometry": [
+        {
+          "type": "ring",
+          "innerRadius": 10,
+          "outerRadius": 30,
+          "length": 22,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "box",
+          "size": [
+            24,
+            12,
+            28
+          ],
+          "position": [
+            5,
+            20,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "box",
+          "size": [
+            24,
+            12,
+            28
+          ],
+          "position": [
+            5,
+            -20,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "driven-yoke",
+      "name": "Driven Yoke",
+      "category": "Output side",
+      "material": "Forged steel",
+      "color": 12819261,
+      "description": "Cross-phased U-yoke for the output shaft.",
+      "geometry": [
+        {
+          "type": "ring",
+          "innerRadius": 10,
+          "outerRadius": 30,
+          "length": 22,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "box",
+          "size": [
+            24,
+            12,
+            28
+          ],
+          "position": [
+            5,
+            20,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "box",
+          "size": [
+            24,
+            12,
+            28
+          ],
+          "position": [
+            5,
+            -20,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spider",
+      "name": "Cross / Spider",
+      "category": "Joint center",
+      "material": "Alloy steel",
+      "color": 11121081,
+      "description": "Four 16 mm trunnions joined by a central cross block.",
+      "geometry": [
+        {
+          "type": "box",
+          "size": [
+            20,
+            20,
+            20
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "cylinder",
+          "radius": 8,
+          "length": 30,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "cylinder",
+          "radius": 8,
+          "length": 30,
+          "axis": "y",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bearing-cap",
+      "name": "Bearing Cap",
+      "category": "Joint center",
+      "material": "Hardened steel",
+      "color": 11384768,
+      "description": "20 mm outside diameter x 18 mm cap, represented as a cup.",
+      "geometry": [
+        {
+          "type": "ring",
+          "innerRadius": 8,
+          "outerRadius": 10,
+          "length": 18,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "needle-bearing",
+      "name": "Needle Bearing",
+      "category": "Joint center",
+      "material": "Bearing steel",
+      "color": 8753049,
+      "description": "Needle roller set represented by a thin outer race.",
+      "geometry": [
+        {
+          "type": "ring",
+          "innerRadius": 8.1,
+          "outerRadius": 9.7,
+          "length": 16,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retaining-clip",
+      "name": "Retaining Clip",
+      "category": "Joint center",
+      "material": "Spring steel",
+      "color": 3159870,
+      "description": "Thin circlip at each bearing cap.",
+      "geometry": [
+        {
+          "type": "ring",
+          "innerRadius": 9.8,
+          "outerRadius": 11,
+          "length": 1.5,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "input-shaft-def",
+      "name": "Input Shaft Ø20",
+      "category": "Shafts",
+      "material": "Steel",
+      "color": 11384768,
+      "description": "20 mm input shaft with a yoke-side shoulder.",
+      "geometry": [
+        {
+          "type": "cylinder",
+          "radius": 10,
+          "length": 80,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "thread",
+          "radius": 10,
+          "length": 12,
+          "pitch": 2,
+          "ridgeRadius": 0.35,
+          "axis": "x",
+          "position": [
+            32,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "output-shaft-def",
+      "name": "Output Shaft Ø20",
+      "category": "Shafts",
+      "material": "Steel",
+      "color": 11384768,
+      "description": "20 mm output shaft with a yoke-side shoulder.",
+      "geometry": [
+        {
+          "type": "cylinder",
+          "radius": 10,
+          "length": 80,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "thread",
+          "radius": 10,
+          "length": 12,
+          "pitch": 2,
+          "ridgeRadius": 0.35,
+          "axis": "x",
+          "position": [
+            32,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flange-bolt",
+      "name": "Flange Bolt",
+      "category": "Fasteners",
+      "material": "Zinc plated steel",
+      "color": 14015714,
+      "description": "Simplified flange retention bolt.",
+      "geometry": [
+        {
+          "type": "cylinder",
+          "radius": 4,
+          "length": 18,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "hex",
+          "acrossFlats": 8,
+          "length": 5,
+          "axis": "x",
+          "boreRadius": 0,
+          "position": [
+            -9,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "input-shaft",
+      "definitionId": "input-shaft-def",
+      "name": "Input Shaft Ø20",
+      "parentId": "input-side",
+      "position": [
+        -60,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        -137.5,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "driving-yoke",
+      "definitionId": "driving-yoke",
+      "name": "Driving Yoke",
+      "parentId": "input-side",
+      "position": [
+        -26,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        -85.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "cross-spider",
+      "definitionId": "spider",
+      "name": "Cross / Spider",
+      "parentId": "joint-center",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        0.0,
+        80.0
+      ]
+    },
+    {
+      "id": "bearing-cap-1",
+      "definitionId": "bearing-cap",
+      "name": "Bearing Cap 1",
+      "parentId": "joint-center",
+      "position": [
+        -12,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        -75.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "needle-bearing-1",
+      "definitionId": "needle-bearing",
+      "name": "Needle Bearing 1",
+      "parentId": "joint-center",
+      "position": [
+        -12,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        -30.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "retaining-clip-1",
+      "definitionId": "retaining-clip",
+      "name": "Retaining Clip 1",
+      "parentId": "joint-center",
+      "position": [
+        -12,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        -112.5,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "bearing-cap-2",
+      "definitionId": "bearing-cap",
+      "name": "Bearing Cap 2",
+      "parentId": "joint-center",
+      "position": [
+        12,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        75.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "needle-bearing-2",
+      "definitionId": "needle-bearing",
+      "name": "Needle Bearing 2",
+      "parentId": "joint-center",
+      "position": [
+        12,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        30.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "retaining-clip-2",
+      "definitionId": "retaining-clip",
+      "name": "Retaining Clip 2",
+      "parentId": "joint-center",
+      "position": [
+        12,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        112.5,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "bearing-cap-3",
+      "definitionId": "bearing-cap",
+      "name": "Bearing Cap 3",
+      "parentId": "joint-center",
+      "position": [
+        0,
+        -12,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        1.57079632679
+      ],
+      "explode": [
+        0.0,
+        -75.0,
+        0.0
+      ]
+    },
+    {
+      "id": "needle-bearing-3",
+      "definitionId": "needle-bearing",
+      "name": "Needle Bearing 3",
+      "parentId": "joint-center",
+      "position": [
+        0,
+        -12,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        1.57079632679
+      ],
+      "explode": [
+        0.0,
+        -30.0,
+        0.0
+      ]
+    },
+    {
+      "id": "retaining-clip-3",
+      "definitionId": "retaining-clip",
+      "name": "Retaining Clip 3",
+      "parentId": "joint-center",
+      "position": [
+        0,
+        -12,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        1.57079632679
+      ],
+      "explode": [
+        0.0,
+        -112.5,
+        0.0
+      ]
+    },
+    {
+      "id": "bearing-cap-4",
+      "definitionId": "bearing-cap",
+      "name": "Bearing Cap 4",
+      "parentId": "joint-center",
+      "position": [
+        0,
+        12,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        1.57079632679
+      ],
+      "explode": [
+        0.0,
+        75.0,
+        0.0
+      ]
+    },
+    {
+      "id": "needle-bearing-4",
+      "definitionId": "needle-bearing",
+      "name": "Needle Bearing 4",
+      "parentId": "joint-center",
+      "position": [
+        0,
+        12,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        1.57079632679
+      ],
+      "explode": [
+        0.0,
+        30.0,
+        0.0
+      ]
+    },
+    {
+      "id": "retaining-clip-4",
+      "definitionId": "retaining-clip",
+      "name": "Retaining Clip 4",
+      "parentId": "joint-center",
+      "position": [
+        0,
+        12,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        1.57079632679
+      ],
+      "explode": [
+        0.0,
+        112.5,
+        0.0
+      ]
+    },
+    {
+      "id": "driven-yoke",
+      "definitionId": "driven-yoke",
+      "name": "Driven Yoke",
+      "parentId": "output-side",
+      "position": [
+        26,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0.3490658504
+      ],
+      "explode": [
+        85.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "output-shaft",
+      "definitionId": "output-shaft-def",
+      "name": "Output Shaft Ø20",
+      "parentId": "output-side",
+      "position": [
+        60,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0.3490658504
+      ],
+      "explode": [
+        175.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "flange-bolt-1",
+      "definitionId": "flange-bolt",
+      "name": "Flange Bolt",
+      "parentId": "joint-center",
+      "position": [
+        -32,
+        22,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        -162.5,
+        45.0,
+        0.0
+      ]
+    },
+    {
+      "id": "flange-bolt-2",
+      "definitionId": "flange-bolt",
+      "name": "Flange Bolt",
+      "parentId": "joint-center",
+      "position": [
+        -32,
+        -22,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        -162.5,
+        -45.0,
+        0.0
+      ]
+    },
+    {
+      "id": "flange-bolt-3",
+      "definitionId": "flange-bolt",
+      "name": "Flange Bolt",
+      "parentId": "joint-center",
+      "position": [
+        32,
+        22,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        175.0,
+        45.0,
+        0.0
+      ]
+    },
+    {
+      "id": "flange-bolt-4",
+      "definitionId": "flange-bolt",
+      "name": "Flange Bolt",
+      "parentId": "joint-center",
+      "position": [
+        32,
+        -22,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        175.0,
+        -45.0,
+        0.0
+      ]
+    }
+  ],
+  "overallDimensions": {
+    "x": 200,
+    "y": 70,
+    "z": 70
+  },
+  "engineeringNotes": [
+    "Input and output shafts are 20 mm diameter. Bearing caps are 20 x 18 mm; spider journals are 16 mm.",
+    "A 20 degree working angle is selected for the articulated demonstration. Output phase follows the single-Cardan relation tan(phi)=cos(beta)*tan(theta), preserving the non-uniform instantaneous speed characteristic.",
+    "Needle bearings and retaining clips are simplified. Pin retention, lubrication and strength are not validated."
+  ]
+}

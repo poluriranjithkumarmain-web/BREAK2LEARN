@@ -1,0 +1,30 @@
+{
+  "type": "universal-joint",
+  "label": "Input rotation",
+  "unit": "deg",
+  "min": 0,
+  "max": 360,
+  "step": 5,
+  "bendDeg": 20,
+  "inputAxis": [
+    1,
+    0,
+    0
+  ],
+  "outputAxis": [
+    1,
+    0,
+    0
+  ],
+  "inputIds": [
+    "input-shaft",
+    "driving-yoke"
+  ],
+  "outputIds": [
+    "output-shaft",
+    "driven-yoke"
+  ],
+  "spiderIds": [
+    "cross-spider"
+  ]
+}

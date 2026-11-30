@@ -1,0 +1,649 @@
+{
+  "schemaVersion": 1,
+  "id": "flange-coupling",
+  "title": "Flange Coupling",
+  "units": "mm",
+  "upAxis": "Z",
+  "overallDimensions": {
+    "x": 110,
+    "y": 120,
+    "z": 120
+  },
+  "definitions": [
+    {
+      "id": "driving-flange",
+      "name": "Driving Flange and Hub",
+      "category": "Flange halves",
+      "material": "Cast steel",
+      "color": 554961,
+      "description": "Ø120 flange with 20 mm plate thickness and Ø60 x 50 mm coaxial hub; Ø30 shaft bore and four Ø10.2 bolt holes on Ø90 PCD.",
+      "geometry": [
+        {
+          "type": "flange",
+          "outerRadius": 60,
+          "innerRadius": 15,
+          "length": 20,
+          "holeCount": 4,
+          "boltCircleRadius": 45,
+          "holeRadius": 5.1,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "ring",
+          "innerRadius": 15.1,
+          "outerRadius": 30,
+          "length": 50,
+          "axis": "x",
+          "position": [
+            -15,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "driven-flange",
+      "name": "Driven Flange and Hub",
+      "category": "Flange halves",
+      "material": "Cast steel",
+      "color": 554961,
+      "description": "Mirrored Ø120 flange and Ø60 x 50 mm hub, with four Ø10.2 bolt holes on Ø90 PCD.",
+      "geometry": [
+        {
+          "type": "flange",
+          "outerRadius": 60,
+          "innerRadius": 15,
+          "length": 20,
+          "holeCount": 4,
+          "boltCircleRadius": 45,
+          "holeRadius": 5.1,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "ring",
+          "innerRadius": 15.1,
+          "outerRadius": 30,
+          "length": 50,
+          "axis": "x",
+          "position": [
+            15,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shaft-30",
+      "name": "Shaft Ø30",
+      "category": "Shafts",
+      "material": "Steel",
+      "color": 12042440,
+      "description": "Ø30 shaft, 50 mm long, with an 8 x 3.5 mm keyseat, extending 5 mm outside the coupling hub.",
+      "geometry": [
+        {
+          "type": "keyed_shaft",
+          "radius": 15,
+          "length": 50,
+          "keywayWidth": 8,
+          "keywayDepth": 3.5,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bolt-m10",
+      "name": "M10 Coupling Bolt",
+      "category": "Fasteners",
+      "material": "Zinc plated steel",
+      "color": 13029077,
+      "description": "M10 bolt with hex head, shank and simplified threaded end.",
+      "geometry": [
+        {
+          "type": "cylinder",
+          "radius": 5,
+          "length": 48,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "thread",
+          "radius": 5,
+          "length": 15,
+          "pitch": 1.5,
+          "ridgeRadius": 0.3,
+          "axis": "x",
+          "position": [
+            16,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "hex",
+          "acrossFlats": 17,
+          "length": 6.4,
+          "axis": "x",
+          "boreRadius": 0,
+          "position": [
+            -24,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nut-m10",
+      "name": "M10 Coupling Nut",
+      "category": "Fasteners",
+      "material": "Zinc plated steel",
+      "color": 14015714,
+      "description": "M10 hex nut, across flats 17 mm.",
+      "geometry": [
+        {
+          "type": "hex",
+          "acrossFlats": 17,
+          "length": 8,
+          "axis": "x",
+          "boreRadius": 5.1,
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "key",
+      "name": "Parallel Key 8 x 7 x 40",
+      "category": "Keys",
+      "material": "Steel",
+      "color": 11910597,
+      "description": "40 mm long parallel key, 8 mm wide x 7 mm high.",
+      "geometry": [
+        {
+          "type": "box",
+          "size": [
+            40,
+            8,
+            7
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "driving-flange",
+      "definitionId": "driving-flange",
+      "name": "Driving Flange and Hub",
+      "parentId": "driving-half",
+      "position": [
+        -10,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        -50.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "driven-flange",
+      "definitionId": "driven-flange",
+      "name": "Driven Flange and Hub",
+      "parentId": "driven-half",
+      "position": [
+        10,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        50.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "driving-shaft",
+      "definitionId": "shaft-30",
+      "name": "Shaft Ø30",
+      "parentId": "driving-half",
+      "position": [
+        -30,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        -150.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "driven-shaft",
+      "definitionId": "shaft-30",
+      "name": "Shaft Ø30",
+      "parentId": "driven-half",
+      "position": [
+        30,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        150.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "key-driving",
+      "definitionId": "key",
+      "name": "Parallel Key 8 x 7 x 40",
+      "parentId": "driving-half",
+      "position": [
+        -30,
+        15,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        -90.0,
+        0.0,
+        160.0
+      ]
+    },
+    {
+      "id": "key-driven",
+      "definitionId": "key",
+      "name": "Parallel Key 8 x 7 x 40",
+      "parentId": "driven-half",
+      "position": [
+        30,
+        15,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        90.0,
+        0.0,
+        160.0
+      ]
+    },
+    {
+      "id": "bolt-1",
+      "definitionId": "bolt-m10",
+      "name": "M10 Coupling Bolt",
+      "parentId": "fasteners",
+      "position": [
+        0,
+        31.81980515339464,
+        31.81980515339464
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        70.003571,
+        70.003571
+      ]
+    },
+    {
+      "id": "nut-1",
+      "definitionId": "nut-m10",
+      "name": "M10 Coupling Nut",
+      "parentId": "fasteners",
+      "position": [
+        24.5,
+        31.81980515339464,
+        31.81980515339464
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        64.0,
+        70.003571,
+        70.003571
+      ]
+    },
+    {
+      "id": "bolt-2",
+      "definitionId": "bolt-m10",
+      "name": "M10 Coupling Bolt",
+      "parentId": "fasteners",
+      "position": [
+        0,
+        -31.819805153394636,
+        31.81980515339464
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        -70.003571,
+        70.003571
+      ]
+    },
+    {
+      "id": "nut-2",
+      "definitionId": "nut-m10",
+      "name": "M10 Coupling Nut",
+      "parentId": "fasteners",
+      "position": [
+        24.5,
+        -31.819805153394636,
+        31.81980515339464
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        64.0,
+        -70.003571,
+        70.003571
+      ]
+    },
+    {
+      "id": "bolt-3",
+      "definitionId": "bolt-m10",
+      "name": "M10 Coupling Bolt",
+      "parentId": "fasteners",
+      "position": [
+        0,
+        -31.819805153394647,
+        -31.819805153394636
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        -70.003571,
+        -70.003571
+      ]
+    },
+    {
+      "id": "nut-3",
+      "definitionId": "nut-m10",
+      "name": "M10 Coupling Nut",
+      "parentId": "fasteners",
+      "position": [
+        24.5,
+        -31.819805153394647,
+        -31.819805153394636
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        64.0,
+        -70.003571,
+        -70.003571
+      ]
+    },
+    {
+      "id": "bolt-4",
+      "definitionId": "bolt-m10",
+      "name": "M10 Coupling Bolt",
+      "parentId": "fasteners",
+      "position": [
+        0,
+        31.81980515339463,
+        -31.819805153394647
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        70.003571,
+        -70.003571
+      ]
+    },
+    {
+      "id": "nut-4",
+      "definitionId": "nut-m10",
+      "name": "M10 Coupling Nut",
+      "parentId": "fasteners",
+      "position": [
+        24.5,
+        31.81980515339463,
+        -31.819805153394647
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        64.0,
+        70.003571,
+        -70.003571
+      ]
+    }
+  ],
+  "hierarchy": [
+    {
+      "id": "assembly",
+      "name": "Flange Coupling",
+      "parentId": null
+    },
+    {
+      "id": "driving-half",
+      "name": "Driving half",
+      "parentId": "assembly"
+    },
+    {
+      "id": "driven-half",
+      "name": "Driven half",
+      "parentId": "assembly"
+    },
+    {
+      "id": "fasteners",
+      "name": "Bolts and nuts",
+      "parentId": "assembly"
+    }
+  ],
+  "assemblySequence": [
+    {
+      "title": "Fit the driving key and shaft",
+      "componentIds": [
+        "key-driving",
+        "driving-shaft"
+      ],
+      "instruction": "Place the 8 x 7 key and centre the Ø30 driving shaft in the hub."
+    },
+    {
+      "title": "Install the driving flange",
+      "componentIds": [
+        "driving-flange"
+      ],
+      "instruction": "Keep the hub and shaft coaxial."
+    },
+    {
+      "title": "Fit the driven half",
+      "componentIds": [
+        "key-driven",
+        "driven-shaft",
+        "driven-flange"
+      ],
+      "instruction": "Align the second key, shaft and flange at the central mating plane."
+    },
+    {
+      "title": "Bolt the flanges",
+      "componentIds": [
+        "bolt-1",
+        "bolt-2",
+        "bolt-3",
+        "bolt-4",
+        "nut-1",
+        "nut-2",
+        "nut-3",
+        "nut-4"
+      ],
+      "instruction": "Install all four M10 bolts and nuts on the Ø90 mm pitch circle."
+    }
+  ],
+  "engineeringNotes": [
+    "The available additional pack specifies Ø30 shafts, Ø120 flanges, 20 mm flange thickness, Ø60 hub, 50 mm hub length, Ø90 bolt circle and 8 x 7 x 40 mm keys. These values are selected because the two earlier comparison images are not present in the workspace.",
+    "Each 50 mm hub length includes 20 mm of flange overlap; the two flange faces meet at the centre plane. Shaft ends extend 5 mm beyond the hub ends, giving about 110 mm overall. This interpretation reconciles the listed 50 mm hubs with the 110 mm overall target.",
+    "Four M10 fasteners use 10.2 mm clearance holes on a 90 mm pitch circle. The hub bore is 30.2 mm for 0.2 mm diametral shaft clearance. Shaft keyseat is 8 mm wide x 3.5 mm deep; the 8 x 7 x 40 mm key is located at the top of each shaft. Torque rating and fit class are not certified."
+  ],
+  "motion": {
+    "type": "rotate",
+    "label": "Coupling rotation",
+    "unit": "deg",
+    "min": 0,
+    "max": 360,
+    "step": 5,
+    "axis": [
+      1,
+      0,
+      0
+    ],
+    "rotatingIds": [
+      "driving-shaft",
+      "driven-shaft",
+      "driving-flange",
+      "driven-flange",
+      "key-driving",
+      "key-driven",
+      "bolt-1",
+      "bolt-2",
+      "bolt-3",
+      "bolt-4",
+      "nut-1",
+      "nut-2",
+      "nut-3",
+      "nut-4"
+    ],
+    "orbitingIds": [
+      "key-driving",
+      "key-driven",
+      "bolt-1",
+      "bolt-2",
+      "bolt-3",
+      "bolt-4",
+      "nut-1",
+      "nut-2",
+      "nut-3",
+      "nut-4"
+    ]
+  },
+  "bom": [
+    {
+      "definitionId": "driving-flange",
+      "component": "Driving Flange and Hub",
+      "material": "Cast steel",
+      "quantity": 1
+    },
+    {
+      "definitionId": "driven-flange",
+      "component": "Driven Flange and Hub",
+      "material": "Cast steel",
+      "quantity": 1
+    },
+    {
+      "definitionId": "shaft-30",
+      "component": "Shaft Ø30",
+      "material": "Steel",
+      "quantity": 2
+    },
+    {
+      "definitionId": "bolt-m10",
+      "component": "M10 Coupling Bolt",
+      "material": "Zinc plated steel",
+      "quantity": 4
+    },
+    {
+      "definitionId": "nut-m10",
+      "component": "M10 Coupling Nut",
+      "material": "Zinc plated steel",
+      "quantity": 4
+    },
+    {
+      "definitionId": "key",
+      "component": "Parallel Key 8 x 7 x 40",
+      "material": "Steel",
+      "quantity": 2
+    }
+  ]
+}

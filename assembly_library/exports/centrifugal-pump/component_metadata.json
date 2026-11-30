@@ -1,0 +1,929 @@
+{
+  "id": "centrifugal-pump",
+  "title": "Centrifugal Pump",
+  "units": "mm",
+  "definitions": [
+    {
+      "id": "volute",
+      "name": "Volute Casing",
+      "category": "Casing",
+      "material": "Cast iron",
+      "color": 553925,
+      "description": "Spiral volute shell, Ø50 suction eye and tangential Ø40 delivery passage.",
+      "geometry": [
+        {
+          "type": "volute",
+          "innerRadius": 58,
+          "outerRadiusStart": 88,
+          "outerRadiusEnd": 108,
+          "depth": 28,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "segments": 120
+        },
+        {
+          "type": "cylinder",
+          "radius": 25,
+          "length": 68,
+          "axis": "x",
+          "position": [
+            -36,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "cylinder",
+          "radius": 20,
+          "length": 48,
+          "axis": "z",
+          "position": [
+            0,
+            70,
+            86
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cover",
+      "name": "Casing Cover",
+      "category": "Casing",
+      "material": "Cast iron",
+      "color": 1343179,
+      "description": "Removable front cover with a central suction opening.",
+      "geometry": [
+        {
+          "type": "ring",
+          "innerRadius": 25,
+          "outerRadius": 98,
+          "length": 10,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "impeller",
+      "name": "Impeller Ø150 x 20",
+      "category": "Rotor",
+      "material": "Cast bronze",
+      "color": 12684087,
+      "description": "Ø150 x 20 shrouded impeller with six curved radial vane representations.",
+      "geometry": [
+        {
+          "type": "ring",
+          "innerRadius": 15,
+          "outerRadius": 75,
+          "length": 20,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "cylinder",
+          "radius": 15,
+          "length": 35,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "box",
+          "size": [
+            6,
+            30,
+            7
+          ],
+          "position": [
+            0,
+            38,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "box",
+          "size": [
+            6,
+            30,
+            7
+          ],
+          "position": [
+            0,
+            20,
+            32
+          ],
+          "rotation": [
+            0.785,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "box",
+          "size": [
+            6,
+            30,
+            7
+          ],
+          "position": [
+            0,
+            -20,
+            32
+          ],
+          "rotation": [
+            1.57,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "box",
+          "size": [
+            6,
+            30,
+            7
+          ],
+          "position": [
+            0,
+            -38,
+            0
+          ],
+          "rotation": [
+            2.355,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "box",
+          "size": [
+            6,
+            30,
+            7
+          ],
+          "position": [
+            0,
+            -20,
+            -32
+          ],
+          "rotation": [
+            3.14,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "box",
+          "size": [
+            6,
+            30,
+            7
+          ],
+          "position": [
+            0,
+            20,
+            -32
+          ],
+          "rotation": [
+            3.925,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shaft",
+      "name": "Pump Shaft Ø25",
+      "category": "Rotor",
+      "material": "Steel",
+      "color": 11450561,
+      "description": "Ø25 shaft along the horizontal impeller axis.",
+      "geometry": [
+        {
+          "type": "cylinder",
+          "radius": 12.5,
+          "length": 170,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sleeve",
+      "name": "Shaft Sleeve",
+      "category": "Seal",
+      "material": "Stainless steel",
+      "color": 12108490,
+      "description": "Replaceable sleeve between the shaft and seal.",
+      "geometry": [
+        {
+          "type": "ring",
+          "innerRadius": 12.7,
+          "outerRadius": 15,
+          "length": 50,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical-seal",
+      "name": "Mechanical Seal",
+      "category": "Seal",
+      "material": "Carbon / ceramic",
+      "color": 5134432,
+      "description": "Mechanical seal or stuffing-box ring representation.",
+      "geometry": [
+        {
+          "type": "ring",
+          "innerRadius": 12.7,
+          "outerRadius": 22,
+          "length": 14,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bearing",
+      "name": "Pump Bearing",
+      "category": "Bearings",
+      "material": "Bearing steel",
+      "color": 11910855,
+      "description": "Deep-groove bearing ring, two occurrences.",
+      "geometry": [
+        {
+          "type": "ring",
+          "innerRadius": 12.8,
+          "outerRadius": 25,
+          "length": 18,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bearing-housing",
+      "name": "Bearing Housing",
+      "category": "Drive",
+      "material": "Cast iron",
+      "color": 5529449,
+      "description": "Support frame and bearing pedestal.",
+      "geometry": [
+        {
+          "type": "box",
+          "size": [
+            100,
+            70,
+            85
+          ],
+          "position": [
+            0,
+            0,
+            42
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "ring",
+          "innerRadius": 25,
+          "outerRadius": 42,
+          "length": 65,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coupling",
+      "name": "Pump Coupling",
+      "category": "Drive",
+      "material": "Steel",
+      "color": 4147280,
+      "description": "Flexible coupling sleeve on the pump shaft.",
+      "geometry": [
+        {
+          "type": "ring",
+          "innerRadius": 12.5,
+          "outerRadius": 26,
+          "length": 42,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "name": "Pump Base",
+      "category": "Base",
+      "material": "Cast iron",
+      "color": 1206701,
+      "description": "300 x 220 mm mounting base.",
+      "geometry": [
+        {
+          "type": "box",
+          "size": [
+            300,
+            220,
+            16
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suction-flange",
+      "name": "Suction Flange Ø50",
+      "category": "Nozzles",
+      "material": "Cast iron",
+      "color": 553925,
+      "description": "Ø50 suction flange with bolt holes.",
+      "geometry": [
+        {
+          "type": "flange",
+          "outerRadius": 43,
+          "innerRadius": 25,
+          "length": 12,
+          "holeCount": 4,
+          "boltCircleRadius": 34,
+          "holeRadius": 5.5,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delivery-flange",
+      "name": "Delivery Flange Ø40",
+      "category": "Nozzles",
+      "material": "Cast iron",
+      "color": 553925,
+      "description": "Ø40 delivery flange with bolt holes.",
+      "geometry": [
+        {
+          "type": "flange",
+          "outerRadius": 38,
+          "innerRadius": 20,
+          "length": 12,
+          "holeCount": 4,
+          "boltCircleRadius": 29,
+          "holeRadius": 5.5,
+          "axis": "z",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pump-bolt",
+      "name": "Casing Bolt M10",
+      "category": "Fasteners",
+      "material": "Zinc plated steel",
+      "color": 13818335,
+      "description": "M10 casing and base fastener.",
+      "geometry": [
+        {
+          "type": "cylinder",
+          "radius": 5,
+          "length": 28,
+          "axis": "x",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "hex",
+          "acrossFlats": 17,
+          "length": 7,
+          "axis": "x",
+          "boreRadius": 0,
+          "position": [
+            -15,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "pump-base",
+      "definitionId": "base",
+      "name": "Pump Base",
+      "parentId": "base-fasteners",
+      "position": [
+        0,
+        0,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        0.0,
+        -40.0
+      ]
+    },
+    {
+      "id": "volute-casing",
+      "definitionId": "volute",
+      "name": "Volute Casing",
+      "parentId": "casing",
+      "position": [
+        0,
+        0,
+        150
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        -110.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "casing-cover",
+      "definitionId": "cover",
+      "name": "Casing Cover",
+      "parentId": "casing",
+      "position": [
+        18,
+        0,
+        150
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        130.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "impeller",
+      "definitionId": "impeller",
+      "name": "Impeller Ø150 x 20",
+      "parentId": "rotor",
+      "position": [
+        0,
+        0,
+        150
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        80.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "pump-shaft",
+      "definitionId": "shaft",
+      "name": "Pump Shaft Ø25",
+      "parentId": "rotor",
+      "position": [
+        60,
+        0,
+        150
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        200.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "shaft-sleeve",
+      "definitionId": "sleeve",
+      "name": "Shaft Sleeve",
+      "parentId": "rotor",
+      "position": [
+        50,
+        0,
+        150
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        470.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "mechanical-seal",
+      "definitionId": "mechanical-seal",
+      "name": "Mechanical Seal",
+      "parentId": "rotor",
+      "position": [
+        28,
+        0,
+        150
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        434.0,
+        80.0,
+        0.0
+      ]
+    },
+    {
+      "id": "bearing-front",
+      "definitionId": "bearing",
+      "name": "Front Pump Bearing",
+      "parentId": "bearings-drive",
+      "position": [
+        70,
+        0,
+        150
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        170.0,
+        0.0
+      ]
+    },
+    {
+      "id": "bearing-rear",
+      "definitionId": "bearing",
+      "name": "Rear Pump Bearing",
+      "parentId": "bearings-drive",
+      "position": [
+        100,
+        0,
+        150
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        -170.0,
+        0.0
+      ]
+    },
+    {
+      "id": "bearing-housing",
+      "definitionId": "bearing-housing",
+      "name": "Bearing Housing",
+      "parentId": "bearings-drive",
+      "position": [
+        80,
+        0,
+        95
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        270.0,
+        0.0,
+        240.0
+      ]
+    },
+    {
+      "id": "coupling",
+      "definitionId": "coupling",
+      "name": "Pump Coupling",
+      "parentId": "bearings-drive",
+      "position": [
+        125,
+        0,
+        150
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        436.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "suction-flange",
+      "definitionId": "suction-flange",
+      "name": "Suction Flange Ø50",
+      "parentId": "casing",
+      "position": [
+        -60,
+        0,
+        150
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        -140.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "delivery-flange",
+      "definitionId": "delivery-flange",
+      "name": "Delivery Flange Ø40",
+      "parentId": "casing",
+      "position": [
+        0,
+        70,
+        240
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0.0,
+        130.0,
+        0.0
+      ]
+    },
+    {
+      "id": "pump-bolt-1",
+      "definitionId": "pump-bolt",
+      "name": "Casing Bolt M10",
+      "parentId": "base-fasteners",
+      "position": [
+        -82,
+        -65,
+        4.5
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "explode": [
+        -56.0,
+        -56.0,
+        -100.0
+      ]
+    },
+    {
+      "id": "pump-bolt-2",
+      "definitionId": "pump-bolt",
+      "name": "Casing Bolt M10",
+      "parentId": "base-fasteners",
+      "position": [
+        -82,
+        65,
+        4.5
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "explode": [
+        -56.0,
+        56.0,
+        -100.0
+      ]
+    },
+    {
+      "id": "pump-bolt-3",
+      "definitionId": "pump-bolt",
+      "name": "Casing Bolt M10",
+      "parentId": "base-fasteners",
+      "position": [
+        82,
+        -65,
+        4.5
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "explode": [
+        56.0,
+        -56.0,
+        -100.0
+      ]
+    },
+    {
+      "id": "pump-bolt-4",
+      "definitionId": "pump-bolt",
+      "name": "Casing Bolt M10",
+      "parentId": "base-fasteners",
+      "position": [
+        82,
+        65,
+        4.5
+      ],
+      "rotation": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "explode": [
+        56.0,
+        56.0,
+        -100.0
+      ]
+    },
+    {
+      "id": "pump-bolt-5",
+      "definitionId": "pump-bolt",
+      "name": "Casing Bolt M10",
+      "parentId": "base-fasteners",
+      "position": [
+        0,
+        34,
+        150
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        220.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "pump-bolt-6",
+      "definitionId": "pump-bolt",
+      "name": "Casing Bolt M10",
+      "parentId": "base-fasteners",
+      "position": [
+        0,
+        -34,
+        150
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        220.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "pump-bolt-7",
+      "definitionId": "pump-bolt",
+      "name": "Casing Bolt M10",
+      "parentId": "base-fasteners",
+      "position": [
+        0,
+        0,
+        184
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        220.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "pump-bolt-8",
+      "definitionId": "pump-bolt",
+      "name": "Casing Bolt M10",
+      "parentId": "base-fasteners",
+      "position": [
+        0,
+        0,
+        116
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        220.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "overallDimensions": {
+    "x": 300,
+    "y": 220,
+    "z": 260
+  },
+  "engineeringNotes": [
+    "The pump envelope uses a 300 x 220 mm base and a 260 mm maximum height. Suction nozzle Ø50, delivery nozzle Ø40, impeller Ø150 x 20, and shaft Ø25 follow the additional dimension pack.",
+    "The volute is an educational spiral-shell mesh with a central suction eye, tangential delivery nozzle and separate cover. It is not a pressure-rated casing.",
+    "Two bearing occurrences support the shaft; sleeve and stuffing-box/mechanical-seal representations are separate selectable components. Seal contact, hydraulic flow and pump performance are not simulated."
+  ]
+}

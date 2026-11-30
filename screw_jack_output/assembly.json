@@ -1,0 +1,795 @@
+{
+  "assembly": {
+    "id": "screw-jack-assembly",
+    "name": "Screw Jack Assembly",
+    "units": "mm",
+    "coordinateSystem": {
+      "handedness": "right",
+      "verticalAxis": "Z",
+      "origin": "centre of base",
+      "baseBottomZ": 0,
+      "baseTopZ": 16
+    },
+    "uniqueDefinitions": 12,
+    "logicalComponents": 19,
+    "physicalOccurrences": 28,
+    "nominalTravelMm": 40,
+    "leadMmPerRevolution": 4
+  },
+  "definitions": [
+    {
+      "id": "part-01",
+      "name": "Base & Body",
+      "material": "Cast iron (FG260)",
+      "color": 481949,
+      "quantity": 1,
+      "dimensions": "140 × 120 × 16 mm base; Ø60 × 90 mm boss; Ø40 through bore; 4 × Ø11 holes; 8 mm gussets"
+    },
+    {
+      "id": "part-02",
+      "name": "Fixed Nut",
+      "material": "Bronze (CuSn8)",
+      "color": 14261041,
+      "quantity": 1,
+      "dimensions": "Ø39.8 × 35 mm body; Ø54 × 8 mm flange; Tr20 × 4 internal thread; 4 × Ø6.6 holes on Ø44 PCD"
+    },
+    {
+      "id": "part-03",
+      "name": "Power Screw",
+      "material": "Medium carbon steel",
+      "color": 12174802,
+      "quantity": 1,
+      "dimensions": "Tr20 × 4; Ø20 major; Ø15.5 root; 130 mm thread; Ø17 × 27.5 mm shaft; Ø30 × 4.5 mm collar; Ø24 × 20 mm head; Ø8 cross-hole"
+    },
+    {
+      "id": "part-04",
+      "name": "Load Pad",
+      "material": "Mild steel",
+      "color": 10463925,
+      "quantity": 1,
+      "dimensions": "Ø60 × 18 mm; Ø17.2 through-hole; Ø30.2 × 2.5 mm bearing recess"
+    },
+    {
+      "id": "part-05",
+      "name": "Lower Thrust Race",
+      "material": "Bearing steel (En31)",
+      "color": 12831698,
+      "quantity": 1,
+      "dimensions": "Ø30 OD × Ø17.2 ID × 2.5 mm; ball raceway for Ø4.5 mm balls"
+    },
+    {
+      "id": "part-06",
+      "name": "Upper Thrust Race",
+      "material": "Bearing steel (En31)",
+      "color": 12831698,
+      "quantity": 1,
+      "dimensions": "Ø30 OD × Ø17.2 ID × 2.5 mm; mirrored ball raceway for Ø4.5 mm balls"
+    },
+    {
+      "id": "part-07",
+      "name": "Ball Cage",
+      "material": "Bearing steel",
+      "color": 13867829,
+      "quantity": 1,
+      "dimensions": "Ø28 OD × Ø19 ID × 1.5 mm; 10 pockets on Ø23.5 PCD"
+    },
+    {
+      "id": "part-08",
+      "name": "Bearing Ball",
+      "material": "Bearing steel",
+      "color": 14541801,
+      "quantity": 10,
+      "dimensions": "Ø4.5 mm sphere"
+    },
+    {
+      "id": "part-09",
+      "name": "Handle Rod",
+      "material": "Mild steel",
+      "color": 10266802,
+      "quantity": 1,
+      "dimensions": "Ø8 × 180 mm"
+    },
+    {
+      "id": "part-10",
+      "name": "Handle Grip",
+      "material": "Engineering polymer",
+      "color": 1514532,
+      "quantity": 2,
+      "dimensions": "Ø14 × 25 mm; Ø8.2 through-hole"
+    },
+    {
+      "id": "part-11",
+      "name": "M6 Nut-Retaining Screw",
+      "material": "Alloy steel, zinc plated",
+      "color": 12174542,
+      "quantity": 4,
+      "dimensions": "M6 × 1 × 20 mm; AF10 hex head × 4 mm"
+    },
+    {
+      "id": "part-12",
+      "name": "M10 Base Mounting Bolt",
+      "material": "Alloy steel, zinc plated",
+      "color": 12174542,
+      "quantity": 4,
+      "dimensions": "M10 × 1.5 × 25 mm; AF17 hex head × 6.4 mm"
+    }
+  ],
+  "hierarchyNodes": [
+    {
+      "id": "handle-subassembly",
+      "name": "Handle",
+      "parentId": null
+    }
+  ],
+  "occurrences": [
+    {
+      "id": "base-body",
+      "definitionId": "part-01",
+      "name": "Base & Body",
+      "parentId": null,
+      "positionMm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "explodedPositionMm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": "Cast iron (FG260)",
+      "dimensions": "140 × 120 × 16 mm base; Ø60 × 90 mm boss; Ø40 through bore; 4 × Ø11 holes; 8 mm gussets",
+      "ballCount": null,
+      "threadProfile": null,
+      "warnings": []
+    },
+    {
+      "id": "fixed-nut",
+      "definitionId": "part-02",
+      "name": "Fixed Nut",
+      "parentId": null,
+      "positionMm": [
+        0.0,
+        0.0,
+        63.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "explodedPositionMm": [
+        0.0,
+        0.0,
+        130.0
+      ],
+      "material": "Bronze (CuSn8)",
+      "dimensions": "Ø39.8 × 35 mm body; Ø54 × 8 mm flange; Tr20 × 4 internal thread; 4 × Ø6.6 holes on Ø44 PCD",
+      "ballCount": null,
+      "threadProfile": {
+        "type": "Trapezoidal",
+        "designation": "Tr20 × 4",
+        "includedAngleDeg": 30,
+        "hand": "right",
+        "pitchMm": 4,
+        "internalMinorDiaMm": 16.1,
+        "internalMajorDiaMm": 20.3
+      },
+      "warnings": []
+    },
+    {
+      "id": "power-screw",
+      "definitionId": "part-03",
+      "name": "Power Screw",
+      "parentId": null,
+      "positionMm": [
+        0.0,
+        0.0,
+        47.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "explodedPositionMm": [
+        0.0,
+        0.0,
+        250.0
+      ],
+      "material": "Medium carbon steel",
+      "dimensions": "Tr20 × 4; Ø20 major; Ø15.5 root; 130 mm thread; Ø17 × 27.5 mm shaft; Ø30 × 4.5 mm collar; Ø24 × 20 mm head; Ø8 cross-hole",
+      "ballCount": null,
+      "threadProfile": {
+        "type": "Trapezoidal",
+        "designation": "Tr20 × 4",
+        "includedAngleDeg": 30,
+        "hand": "right",
+        "pitchMm": 4,
+        "majorDiaMm": 20,
+        "pitchDiaMm": 18,
+        "rootDiaMm": 15.5,
+        "threadLengthMm": 130,
+        "modeledAsContinuousHelix": true
+      },
+      "warnings": []
+    },
+    {
+      "id": "load-pad",
+      "definitionId": "part-04",
+      "name": "Load Pad",
+      "parentId": null,
+      "positionMm": [
+        0.0,
+        0.0,
+        186.5
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "explodedPositionMm": [
+        0.0,
+        0.0,
+        550.0
+      ],
+      "material": "Mild steel",
+      "dimensions": "Ø60 × 18 mm; Ø17.2 through-hole; Ø30.2 × 2.5 mm bearing recess",
+      "ballCount": null,
+      "threadProfile": null,
+      "warnings": []
+    },
+    {
+      "id": "lower-race",
+      "definitionId": "part-05",
+      "name": "Lower Thrust Race",
+      "parentId": "power-screw",
+      "positionMm": [
+        0.0,
+        0.0,
+        181.5
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "explodedPositionMm": [
+        0.0,
+        0.0,
+        450.0
+      ],
+      "material": "Bearing steel (En31)",
+      "dimensions": "Ø30 OD × Ø17.2 ID × 2.5 mm; ball raceway for Ø4.5 mm balls",
+      "ballCount": null,
+      "threadProfile": null,
+      "warnings": []
+    },
+    {
+      "id": "ball-cage",
+      "definitionId": "part-07",
+      "name": "Ball Cage",
+      "parentId": "power-screw",
+      "positionMm": [
+        0.0,
+        0.0,
+        184.5
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "explodedPositionMm": [
+        0.0,
+        0.0,
+        475.0
+      ],
+      "material": "Bearing steel",
+      "dimensions": "Ø28 OD × Ø19 ID × 1.5 mm; 10 pockets on Ø23.5 PCD",
+      "ballCount": null,
+      "threadProfile": null,
+      "warnings": []
+    },
+    {
+      "id": "upper-race",
+      "definitionId": "part-06",
+      "name": "Upper Thrust Race",
+      "parentId": "power-screw",
+      "positionMm": [
+        0.0,
+        0.0,
+        186.5
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "explodedPositionMm": [
+        0.0,
+        0.0,
+        503.0
+      ],
+      "material": "Bearing steel (En31)",
+      "dimensions": "Ø30 OD × Ø17.2 ID × 2.5 mm; mirrored ball raceway for Ø4.5 mm balls",
+      "ballCount": null,
+      "threadProfile": null,
+      "warnings": []
+    },
+    {
+      "id": "bearing-ball-set",
+      "definitionId": "part-08",
+      "name": "Bearing Balls (10)",
+      "parentId": "ball-cage",
+      "positionMm": [
+        0.0,
+        0.0,
+        185.25
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "explodedPositionMm": [
+        0.0,
+        0.0,
+        489.0
+      ],
+      "material": "Bearing steel",
+      "dimensions": "Ø4.5 mm sphere",
+      "ballCount": 10,
+      "threadProfile": null,
+      "warnings": []
+    },
+    {
+      "id": "handle-rod",
+      "definitionId": "part-09",
+      "name": "Handle Rod",
+      "parentId": "handle-subassembly",
+      "positionMm": [
+        0.0,
+        0.0,
+        219.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "explodedPositionMm": [
+        0.0,
+        0.0,
+        600.0
+      ],
+      "material": "Mild steel",
+      "dimensions": "Ø8 × 180 mm",
+      "ballCount": null,
+      "threadProfile": null,
+      "warnings": [
+        {
+          "message": "The Ø8 mm rod and Ø8 mm screw cross-hole have zero nominal clearance; manufacturing tolerances are unspecified."
+        }
+      ]
+    },
+    {
+      "id": "handle-grip-left",
+      "definitionId": "part-10",
+      "name": "Handle Grip 1",
+      "parentId": "handle-subassembly",
+      "positionMm": [
+        -102.5,
+        0.0,
+        219.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "explodedPositionMm": [
+        -102.5,
+        0.0,
+        640.0
+      ],
+      "material": "Engineering polymer",
+      "dimensions": "Ø14 × 25 mm; Ø8.2 through-hole",
+      "ballCount": null,
+      "threadProfile": null,
+      "warnings": []
+    },
+    {
+      "id": "handle-grip-right",
+      "definitionId": "part-10",
+      "name": "Handle Grip 2",
+      "parentId": "handle-subassembly",
+      "positionMm": [
+        102.5,
+        0.0,
+        219.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "explodedPositionMm": [
+        102.5,
+        0.0,
+        640.0
+      ],
+      "material": "Engineering polymer",
+      "dimensions": "Ø14 × 25 mm; Ø8.2 through-hole",
+      "ballCount": null,
+      "threadProfile": null,
+      "warnings": []
+    },
+    {
+      "id": "nut-screw-1",
+      "definitionId": "part-11",
+      "name": "M6 Nut-Retaining Screw 1",
+      "parentId": "fixed-nut",
+      "positionMm": [
+        15.556349,
+        15.556349,
+        106.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "explodedPositionMm": [
+        25.667976,
+        25.667976,
+        220.0
+      ],
+      "material": "Alloy steel, zinc plated",
+      "dimensions": "M6 × 1 × 20 mm; AF10 hex head × 4 mm",
+      "ballCount": null,
+      "threadProfile": null,
+      "warnings": []
+    },
+    {
+      "id": "nut-screw-2",
+      "definitionId": "part-11",
+      "name": "M6 Nut-Retaining Screw 2",
+      "parentId": "fixed-nut",
+      "positionMm": [
+        -15.556349,
+        15.556349,
+        106.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "explodedPositionMm": [
+        -25.667976,
+        25.667976,
+        220.0
+      ],
+      "material": "Alloy steel, zinc plated",
+      "dimensions": "M6 × 1 × 20 mm; AF10 hex head × 4 mm",
+      "ballCount": null,
+      "threadProfile": null,
+      "warnings": []
+    },
+    {
+      "id": "nut-screw-3",
+      "definitionId": "part-11",
+      "name": "M6 Nut-Retaining Screw 3",
+      "parentId": "fixed-nut",
+      "positionMm": [
+        -15.556349,
+        -15.556349,
+        106.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "explodedPositionMm": [
+        -25.667976,
+        -25.667976,
+        220.0
+      ],
+      "material": "Alloy steel, zinc plated",
+      "dimensions": "M6 × 1 × 20 mm; AF10 hex head × 4 mm",
+      "ballCount": null,
+      "threadProfile": null,
+      "warnings": []
+    },
+    {
+      "id": "nut-screw-4",
+      "definitionId": "part-11",
+      "name": "M6 Nut-Retaining Screw 4",
+      "parentId": "fixed-nut",
+      "positionMm": [
+        15.556349,
+        -15.556349,
+        106.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "explodedPositionMm": [
+        25.667976,
+        -25.667976,
+        220.0
+      ],
+      "material": "Alloy steel, zinc plated",
+      "dimensions": "M6 × 1 × 20 mm; AF10 hex head × 4 mm",
+      "ballCount": null,
+      "threadProfile": null,
+      "warnings": []
+    },
+    {
+      "id": "base-bolt-1",
+      "definitionId": "part-12",
+      "name": "M10 Base Mounting Bolt 1",
+      "parentId": null,
+      "positionMm": [
+        -55.0,
+        -45.0,
+        16.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "explodedPositionMm": [
+        -74.25,
+        -60.75,
+        30.0
+      ],
+      "material": "Alloy steel, zinc plated",
+      "dimensions": "M10 × 1.5 × 25 mm; AF17 hex head × 6.4 mm",
+      "ballCount": null,
+      "threadProfile": null,
+      "warnings": []
+    },
+    {
+      "id": "base-bolt-2",
+      "definitionId": "part-12",
+      "name": "M10 Base Mounting Bolt 2",
+      "parentId": null,
+      "positionMm": [
+        -55.0,
+        45.0,
+        16.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "explodedPositionMm": [
+        -74.25,
+        60.75,
+        30.0
+      ],
+      "material": "Alloy steel, zinc plated",
+      "dimensions": "M10 × 1.5 × 25 mm; AF17 hex head × 6.4 mm",
+      "ballCount": null,
+      "threadProfile": null,
+      "warnings": []
+    },
+    {
+      "id": "base-bolt-3",
+      "definitionId": "part-12",
+      "name": "M10 Base Mounting Bolt 3",
+      "parentId": null,
+      "positionMm": [
+        55.0,
+        -45.0,
+        16.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "explodedPositionMm": [
+        74.25,
+        -60.75,
+        30.0
+      ],
+      "material": "Alloy steel, zinc plated",
+      "dimensions": "M10 × 1.5 × 25 mm; AF17 hex head × 6.4 mm",
+      "ballCount": null,
+      "threadProfile": null,
+      "warnings": []
+    },
+    {
+      "id": "base-bolt-4",
+      "definitionId": "part-12",
+      "name": "M10 Base Mounting Bolt 4",
+      "parentId": null,
+      "positionMm": [
+        55.0,
+        45.0,
+        16.0
+      ],
+      "rotationRadians": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "explodedPositionMm": [
+        74.25,
+        60.75,
+        30.0
+      ],
+      "material": "Alloy steel, zinc plated",
+      "dimensions": "M10 × 1.5 × 25 mm; AF17 hex head × 6.4 mm",
+      "ballCount": null,
+      "threadProfile": null,
+      "warnings": []
+    }
+  ],
+  "diagnostics": [
+    {
+      "check": "Nut/body bore fit",
+      "status": "pass",
+      "detail": "Ø39.8 mm nut body in Ø40 mm bore gives Ø0.2 mm diametral clearance."
+    },
+    {
+      "check": "Nut flange seating",
+      "status": "pass",
+      "detail": "Nut flange lower face at Z=98 mm seats on body top at Z=106 mm."
+    },
+    {
+      "check": "Retaining screw alignment",
+      "status": "pass",
+      "detail": "Four M6 positions match the Ø44 mm pitch circle at 45° intervals."
+    },
+    {
+      "check": "Tr20 × 4 thread form",
+      "status": "modeled",
+      "detail": "Continuous 30° trapezoidal male ridge and helical female thread are geometric approximations with nominal clearance."
+    },
+    {
+      "check": "Balls/cage/raceway",
+      "status": "modeled",
+      "detail": "Ten Ø4.5 mm balls are spaced at 36° on Ø23.5 mm PCD; cage windows are 4.7 mm across. Raceway contact is illustrative."
+    },
+    {
+      "check": "Pad/shaft fit",
+      "status": "pass",
+      "detail": "Ø17.2 mm pad bore around Ø17 mm shaft gives Ø0.2 mm diametral clearance."
+    },
+    {
+      "check": "Handle rod fit",
+      "status": "limited",
+      "detail": "Ø8 mm rod and Ø8 mm cross-hole have zero nominal clearance; manufacturing tolerance is unspecified."
+    },
+    {
+      "check": "Mounting bolt alignment",
+      "status": "pass",
+      "detail": "Four M10 bolts match X=±55 mm, Y=±45 mm and Ø11 mm mounting holes."
+    },
+    {
+      "check": "40 mm screw travel",
+      "status": "modeled",
+      "detail": "The in-app mechanism moves 4 mm per revolution to a 40 mm limit; strength and load behavior are not simulated."
+    },
+    {
+      "check": "Overall height target",
+      "status": "limited",
+      "detail": "About 229 mm at minimum travel and 269 mm at maximum. This matches the attached image’s ≈230/≈270 range; the pasted 230–250 mm overall target does not cover the complete 40 mm stroke."
+    },
+    {
+      "check": "Unintended intersections",
+      "status": "not-certified",
+      "detail": "The model uses nominal mesh interfaces. Full interference, raceway contact, tolerance-stack and load validation are not certified."
+    }
+  ]
+}
